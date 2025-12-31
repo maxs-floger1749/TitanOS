@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="matrix">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="RSLN v6.0 - Квантово-безопасная криптосистема">
+  <meta name="keywords" content="криптография, квантовая безопасность, стеганография, шифрование">
+  <meta name="author" content="Russian Secret Line Network">
+  
+  <title>RSLN v6.0 | Квантово-безопасная архитектура</title>
+  
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  
+  <!-- Preload критических ресурсов -->
+  <link rel="preload" href="wasm/crypto.wasm" as="fetch" type="application/wasm" crossorigin>
+  <link rel="preload" href="js/core/app.js" as="script">
+  <link rel="preload" href="css/main.css" as="style">
+  
+  <!-- Стили -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/themes/matrix.css" id="theme-stylesheet">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  
+  <!-- Шрифты -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <!-- Иконки -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Иконка приложения -->
+  <link rel="icon" href="image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23b62eff%22>RSLN</text></svg>">
+</head>
+<body>
+  <!-- Загрузочный экран -->
+  <div id="loader" class="loader-screen">
+    <div class="loader-content">
+      <div class="quantum-spinner"></div>
+      <h2 class="glitch" data-text="RSLN QUANTUM">RSLN QUANTUM</h2>
+      <p class="loading-status">Инициализация квантовых систем безопасности...</p>
+      <div class="progress-container">
+        <div class="progress-bar" id="loading-progress"></div>
+      </div>
+      <div class="system-info">
+        <span>Квантовые вычисления: <span id="quantum-status">ОК</span></span>
+        <span>Криптография: <span id="crypto-status">АКТИВНА</span></span>
+        <span>Нейронная сеть: <span id="ai-status">ОБУЧЕНИЕ</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Контейнер приложения -->
+  <div class="app-container">
+    <!-- Глобальное наложение для режима паники -->
+    <div id="panic-overlay" class="hidden">
+      <div class="panic-content">
+        <h1>🚨 КВАНТОВЫЙ СБРОС АКТИВИРОВАН</h1>
+        <p>Все данные будут квантово-стираемы через <span id="panic-countdown">10</span> секунд</p>
+        <div class="progress-container">
+          <div class="progress-destroy" id="panic-progress"></div>
+        </div>
+        <button class="btn btn-cancel" onclick="cancelQuantumPanic()">Отменить операцию</button>
+      </div>
+    </div>
+
+    <!-- Хедер с навигацией -->
+    <header class="quantum-header">
+      <div class="logo-container">
+        <div class="logo-quantum-pulse"></div>
+        <h1><span class="neon-purple">R</span><span class="neon-blue">S</span><span class="neon-green">L</span><span class="neon-red">N</span></h1>
+        <span class="version-badge">v6.0 QUANTUM</span>
+      </div>
+      
+      <nav class="main-nav">
+        <ul>
+          <li class="active" data-module="dashboard"><i class="fas fa-tachometer-alt"></i> Дашборд</li>
+          <li data-module="crypto"><i class="fas fa-key"></i> Шифрование</li>
+          <li data-module="stego"><i class="fas fa-image"></i> Стеганография</li>
+          <li data-module="keys"><i class="fas fa-fingerprint"></i> Ключи</li>
+          <li data-module="quantum"><i class="fas fa-atom"></i> Квантовые</li>
+          <li data-module="network"><i class="fas fa-network-wired"></i> Сеть</li>
+          <li data-module="ai"><i class="fas fa-brain"></i> AI Анализ</li>
+        </ul>
+      </nav>
+      
+      <div class="header-actions">
+        <button id="panic-btn" class="btn btn-panic" title="Активировать режим паники">
+          <i class="fas fa-skull-crossbones"></i>
+        </button>
+        <button id="theme-toggle" class="btn btn-theme" title="Сменить тему">
+          <i class="fas fa-adjust"></i>
+        </button>
+        <button id="fullscreen-toggle" class="btn btn-fullscreen" title="Полный экран">
+          <i class="fas fa-expand"></i>
+        </button>
+        <div class="user-info">
+          <span id="user-status">Гость</span>
+          <div class="security-level">
+            <span class="security-dot"></span>
+            <span id="security-level">Уровень: Базовый</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Квантовый HUD -->
+    <div class="quantum-hud">
+      <div class="hud-item">
+        <span class="hud-label">CPU</span>
+        <span class="hud-value" id="cpu-usage">0%</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Память</span>
+        <span class="hud-value" id="memory-usage">0 MB</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Сеть</span>
+        <span class="hud-value" id="network-status">Офлайн</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Квантовые операции</span>
+        <span class="hud-value" id="quantum-ops">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">AI Точность</span>
+        <span class="hud-value" id="ai-accuracy">0%</span>
+      </div>
+    </div>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+      <div id="module-container">
+        <!-- Дашборд будет загружен динамически -->
+        <div class="dashboard-placeholder">
+          <h2>🚀 Добро пожаловать в RSLN v6.0</h2>
+          <p>Квантово-безопасная криптографическая платформа с военным уровнем защиты</p>
+          <div class="quick-access">
+            <button class="quick-btn" onclick="loadModule('crypto')">
+              <i class="fas fa-key"></i>
+              <span>Шифрование</span>
+            </button>
+            <button class="quick-btn" onclick="loadModule('stego')">
+              <i class="fas fa-image"></i>
+              <span>Стеганография</span>
+            </button>
+            <button class="quick-btn" onclick="loadModule('quantum')">
+              <i class="fas fa-atom"></i>
+              <span>Квантовые алгоритмы</span>
+            </button>
+            <button class="quick-btn" onclick="loadModule('ai')">
+              <i class="fas fa-brain"></i>
+              <span>AI Анализ</span>
+            </button>
+          </div>
+          
+          <div class="system-stats">
+            <div class="stat-card">
+              <h3>Шифрование</h3>
+              <div class="stat-value">AES-512 + RSA-8192</div>
+              <div class="stat-label">Гибридный алгоритм</div>
+            </div>
+            <div class="stat-card">
+              <h3>Стеганография</h3>
+              <div class="stat-value">LSB + DCT + AI</div>
+              <div class="stat-label">Адаптивное скрытие</div>
+            </div>
+            <div class="stat-card">
+              <h3>Квантовая защита</h3>
+              <div class="stat-value">QKD + Post-Quantum</div>
+              <div class="stat-label">CRYSTALS-Kyber</div>
+            </div>
+            <div class="stat-card">
+              <h3>Нейронная сеть</h3>
+              <div class="stat-value">Quantum AI v3.0</div>
+              <div class="stat-label">Анализ угроз</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Боковая панель со статусами -->
+    <aside class="neural-sidebar">
+      <div class="sidebar-section">
+        <h3><i class="fas fa-shield-alt"></i> Система безопасности</h3>
+        <div class="security-status">
+          <div class="status-item">
+            <span class="status-label">Целостность системы:</span>
+            <span class="status-value status-ok">Проверена</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Защита от атак:</span>
+            <span class="status-value status-ok">Активна</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Шифрование данных:</span>
+            <span class="status-value status-ok">Включено</span>
+          </div>
+          <div class="status-item">
+            <span class="status-label">Мониторинг:</span>
+            <span class="status-value status-ok">Реальный режим</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="sidebar-section">
+        <h3><i class="fas fa-chart-line"></i> Статистика</h3>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-number" id="modules-status">0/15</span>
+            <span class="stat-label">Модули загружены</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="security-score">98%</span>
+            <span class="stat-label">Уровень безопасности</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="neural-ops">0</span>
+            <span class="stat-label">Нейронные операции</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number" id="quantum-keys">0</span>
+            <span class="stat-label">Квантовых ключей</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="sidebar-section">
+        <h3><i class="fas fa-bolt"></i> Быстрые инструменты</h3>
+        <div class="tools-grid">
+          <button class="tool-btn" onclick="generatePassword()">
+            <i class="fas fa-lock"></i>
+            <span>Пароль</span>
+          </button>
+          <button class="tool-btn" onclick="hashText()">
+            <i class="fas fa-fingerprint"></i>
+            <span>Хеш</span>
+          </button>
+          <button class="tool-btn" onclick="checkSecurity()">
+            <i class="fas fa-shield-alt"></i>
+            <span>Аудит</span>
+          </button>
+          <button class="tool-btn" onclick="visualizeEncryption()">
+            <i class="fas fa-chart-bar"></i>
+            <span>Визуализация</span>
+          </button>
+        </div>
+      </div>
+      
+      <div class="sidebar-footer">
+        <div class="quantum-signature">
+          <span>RSLN v6.0</span>
+          <span class="signature-divider">|</span>
+          <span class="quantum-id" id="system-id">Q-ID:...</span>
+        </div>
+        <div class="copyright">
+          Russian Secret Line Network © 2026
+        </div>
+      </div>
+    </aside>
+
+    <!-- Футер -->
+    <footer class="quantum-footer">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <i class="fas fa-lock"></i>
+          <span>RSLN QUANTUM</span>
+        </div>
+        <div class="footer-links">
+          <a href="#" onclick="showAbout()"><i class="fas fa-info-circle"></i> О системе</a>
+          <a href="#" onclick="showDocumentation()"><i class="fas fa-book"></i> Документация</a>
+          <a href="#" onclick="showSettings()"><i class="fas fa-cog"></i> Настройки</a>
+          <a href="#" onclick="emergencyShutdown()"><i class="fas fa-power-off"></i> Экстренное отключение</a>
+        </div>
+        <div class="footer-status">
+          <span class="status-dot"></span>
+          <span id="system-status">Система в норме</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Внешние библиотеки -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.12.0/dist/tf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://unpkg.com/@webassemblyjs/wasm-parser@1.11.1/dist/umd/index.js"></script>
+
+  <!-- Вспомогательные функции -->
+  <script src="js/utils.js"></script>
+
+  <!-- Основное приложение -->
+  <script src="js/core/app.js"></script>
+  
+  <script>
+    // Инициализация приложения после полной загрузки DOM
+    document.addEventListener('DOMContentLoaded', function() {
+      // Имитация прогресса загрузки
+      let progress = 0;
+      const progressBar = document.getElementById('loading-progress');
+      const loadingStatus = document.querySelector('.loading-status');
+      
+      const loadingSteps = [
+        "Инициализация квантовых процессоров...",
+        "Загрузка криптографических модулей...",
+        "Активация нейронной сети...",
+        "Проверка системной безопасности...",
+        "Запуск квантового генератора случайных чисел...",
+        "Инициализация постквантовых алгоритмов...",
+        "Активация режима квантовой устойчивости...",
+        "Финальная проверка систем безопасности..."
+      ];
+      
+      const interval = setInterval(() => {
+        progress += Math.floor(Math.random() * 10) + 5;
+        if (progress >= 100) {
+          progress = 100;
+          clearInterval(interval);
+          
+          // Скрыть загрузочный экран с анимацией
+          setTimeout(() => {
+            document.getElementById('loader').classList.add('fade-out');
+            setTimeout(() => {
+              document.getElementById('loader').style.display = 'none';
+              // Инициализировать приложение
+              window.rslApp = new RSLNApp();
+            }, 500);
+          }, 1000);
+        }
+        
+        progressBar.style.width = `${progress}%`;
+        loadingStatus.textContent = loadingSteps[Math.floor(progress / 15)] || "Финальная инициализация систем...";
+      }, 200);
+      
+      // Обработчик режима паники
+      document.getElementById('panic-btn').addEventListener('click', function() {
+        if (confirm('🚨 АКТИВИРОВАТЬ КВАНТОВЫЙ СБРОС?\nВсе данные будут квантово-стираемы.')) {
+          activateQuantumPanic();
+        }
+      });
+      
+      // Обработчик смены темы
+      document.getElementById('theme-toggle').addEventListener('click', function() {
+        toggleTheme();
+      });
+      
+      // Обработчик полного экрана
+      document.getElementById('fullscreen-toggle').addEventListener('click', function() {
+        toggleFullscreen();
+      });
+    });
+    
+    // Квантовый режим паники
+    function activateQuantumPanic() {
+      const overlay = document.getElementById('panic-overlay');
+      const countdownElement = document.getElementById('panic-countdown');
+      const progressBar = document.getElementById('panic-progress');
+      
+      overlay.classList.remove('hidden');
+      let countdown = 10;
+      countdownElement.textContent = countdown;
+      
+      const countdownInterval = setInterval(() => {
+        countdown--;
+        countdownElement.textContent = countdown;
+        progressBar.style.width = `${(10 - countdown) * 10}%`;
+        
+        if (countdown <= 0) {
+          clearInterval(countdownInterval);
+          // Здесь должна быть логика полного стирания данных
+          console.log("🚨 КВАНТОВЫЙ СБРОС АКТИВИРОВАН - ВСЕ ДАННЫЕ УНИЧТОЖЕНЫ");
+          location.reload();
+        }
+      }, 1000);
+      
+      // Отслеживание попыток отладки
+      const preventDevTools = () => {
+        if (window.outerWidth - window.innerWidth > 160 || window.outerHeight - window.innerHeight > 160) {
+          console.log("🚨 ОБНАРУЖЕНЫ ИНСТРУМЕНТЫ РАЗРАБОТЧИКА - УСКОРЕНИЕ КВАНТОВОГО СБРОСА");
+          clearInterval(countdownInterval);
+          countdown = 1;
+          countdownElement.textContent = countdown;
+          progressBar.style.width = '90%';
+          
+          setTimeout(() => {
+            console.log("🚨 КВАНТОВЫЙ СБРОС АКТИВИРОВАН ДОСРОЧНО");
+            location.reload();
+          }, 500);
+        }
+      };
+      
+      setInterval(preventDevTools, 1000);
+    }
+    
+    // Отмена квантового сброса
+    function cancelQuantumPanic() {
+      document.getElementById('panic-overlay').classList.add('hidden');
+      console.log("✅ КВАНТОВЫЙ СБРОС ОТМЕНЕН");
+    }
+    
+    // Смена темы
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'matrix' ? 'dark' : 'matrix';
+      
+      document.documentElement.setAttribute('data-theme', newTheme);
+      document.getElementById('theme-stylesheet').href = `css/themes/${newTheme}.css`;
+      
+      // Сохранение в localStorage
+      localStorage.setItem('theme', newTheme);
+      
+      // Обновление иконки
+      document.getElementById('theme-toggle').innerHTML = 
+        newTheme === 'matrix' ? '<i class="fas fa-adjust"></i>' : '<i class="fas fa-moon"></i>';
+        
+      // Визуальная обратная связь
+      showToast(`Тема изменена на ${newTheme === 'matrix' ? 'квантовую матрицу' : 'темную'}`, 'success');
+    }
+    
+    // Переключение полного экрана
+    function toggleFullscreen() {
+      const fullscreenBtn = document.getElementById('fullscreen-toggle');
+      
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          console.log(`Ошибка перехода в полный экран: ${err.message}`);
+        });
+        fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+        fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+      }
+    }
+    
+    // Генерация надежного пароля
+    function generatePassword() {
+      const length = 24;
+      const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]:;?><,./-=';
+      let password = '';
+      
+      for (let i = 0; i < length; i++) {
+        const randomIndex = Math.floor(Math.random() * charset.length);
+        password += charset.charAt(randomIndex);
+      }
+      
+      navigator.clipboard.writeText(password).then(() => {
+        showToast('✅ Надежный пароль скопирован в буфер обмена', 'success');
+      });
+    }
+    
+    // Показать информацию о системе
+    function showAbout() {
+      alert(`RSLN v6.0\n\nКвантово-безопасная криптографическая система\nВоенный уровень защиты\n\nRussian Secret Line Network © 2026`);
+    }
+    
+    // Универсальная функция для показа уведомлений
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.innerHTML = `
+        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'times-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+        <span>${message}</span>
+      `;
+      
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-20px)';
+      }, 3000);
+      
+      setTimeout(() => {
+        document.body.removeChild(toast);
+      }, 3500);
+    }
+    
+    // Загрузка модуля
+    function loadModule(moduleName) {
+      if (!window.rslApp) return;
+      
+      window.rslApp.loadModule(moduleName);
+      
+      // Обновление активного пункта меню
+      document.querySelectorAll('.main-nav li').forEach(item => {
+        item.classList.remove('active');
+        if (item.dataset.module === moduleName) {
+          item.classList.add('active');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

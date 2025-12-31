@@ -1,0 +1,974 @@
+/* Quantum Fortress Design System v6.0 */
+:root {
+  /* Квантовая цветовая палитра */
+  --quantum-primary: #0a0a0a;
+  --quantum-secondary: #121212;
+  --quantum-tertiary: #1a1a1a;
+  --quantum-accent: #b62eff;
+  --quantum-blue: #00f3ff;
+  --quantum-green: #00ffaa;
+  --quantum-red: #ff5555;
+  --quantum-purple: #b62eff;
+  --quantum-yellow: #ffcc00;
+  
+  /* Тени */
+  --shadow-quantum: 0 0 20px rgba(182, 46, 255, 0.3);
+  --shadow-neural: 0 0 10px rgba(0, 243, 255, 0.2);
+  --shadow-ai: 0 0 15px rgba(0, 255, 170, 0.2);
+  
+  /* Градиенты */
+  --gradient-quantum: linear-gradient(135deg, var(--quantum-purple), var(--quantum-blue));
+  --gradient-neural: linear-gradient(135deg, var(--quantum-blue), var(--quantum-green));
+  --gradient-danger: linear-gradient(135deg, var(--quantum-red), #ff3333);
+  
+  /* Квантовые анимации */
+  --animation-quantum: quantum-pulse 2s infinite alternate;
+  --animation-neural: neural-flow 3s linear infinite;
+  --animation-entanglement: entanglement-spin 5s linear infinite;
+  
+  /* Квантовые размеры */
+  --quantum-unit: 8px;
+  --quantum-border: 1px solid rgba(182, 46, 255, 0.3);
+  --quantum-border-glow: 1px solid var(--quantum-accent);
+  --quantum-radius: 12px;
+  --quantum-radius-lg: 20px;
+  
+  /* Квантовые шрифты */
+  --font-quantum: 'Orbitron', 'JetBrains Mono', monospace;
+  --font-neural: 'JetBrains Mono', monospace;
+  --font-size-quantum: 1.1rem;
+  --font-size-neural: 0.9rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--quantum-primary);
+  color: #e0e0e0;
+  font-family: var(--font-neural);
+  overflow-x: hidden;
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.app-container {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+/* Загрузочный экран */
+.loader-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--quantum-primary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+.fade-out {
+  opacity: 0;
+}
+
+.loader-content {
+  text-align: center;
+  padding: 40px;
+  background: rgba(18, 18, 18, 0.8);
+  border: var(--quantum-border-glow);
+  border-radius: var(--quantum-radius-lg);
+  box-shadow: var(--shadow-quantum);
+  max-width: 600px;
+}
+
+.quantum-spinner {
+  width: 120px;
+  height: 120px;
+  border: 4px solid transparent;
+  border-top: 4px solid var(--quantum-accent);
+  border-right: 4px solid var(--quantum-blue);
+  border-radius: 50%;
+  margin: 0 auto 30px;
+  animation: entanglement-spin 1.5s linear infinite;
+}
+
+.glitch {
+  font-family: var(--font-quantum);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  background: var(--gradient-quantum);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  position: relative;
+}
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); }
+  40% { transform: translate(-2px, -2px); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+.progress-container {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 20px 0;
+  position: relative;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--gradient-quantum);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-neural);
+  animation: neural-flow 2s linear infinite;
+}
+
+@keyframes neural-flow {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.loading-status {
+  color: var(--quantum-blue);
+  margin: 15px 0;
+  font-size: 1.1rem;
+}
+
+.system-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 30px;
+  font-family: var(--font-neural);
+  color: var(--quantum-green);
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+}
+
+/* Квантовый хедер */
+.quantum-header {
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: var(--quantum-border-glow);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow-quantum);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-quantum-pulse {
+  width: 12px;
+  height: 12px;
+  background: var(--quantum-red);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--quantum-red);
+  animation: quantum-pulse 2s infinite alternate;
+}
+
+@keyframes quantum-pulse {
+  0% { opacity: 0.7; transform: scale(1); box-shadow: 0 0 10px var(--quantum-red); }
+  100% { opacity: 1; transform: scale(1.1); box-shadow: 0 0 20px var(--quantum-red), 0 0 40px var(--quantum-red); }
+}
+
+h1 {
+  font-family: var(--font-quantum);
+  font-size: 1.8rem;
+  margin: 0;
+}
+
+.neon-purple {
+  color: var(--quantum-purple);
+  text-shadow: 0 0 10px rgba(182, 46, 255, 0.7);
+}
+
+.neon-blue {
+  color: var(--quantum-blue);
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.7);
+}
+
+.neon-green {
+  color: var(--quantum-green);
+  text-shadow: 0 0 10px rgba(0, 255, 170, 0.7);
+}
+
+.neon-red {
+  color: var(--quantum-red);
+  text-shadow: 0 0 10px rgba(255, 85, 85, 0.7);
+}
+
+.version-badge {
+  font-family: var(--font-neural);
+  font-size: 0.8rem;
+  background: rgba(182, 46, 255, 0.2);
+  color: var(--quantum-accent);
+  padding: 3px 8px;
+  border-radius: 20px;
+  margin-left: 10px;
+  border: 1px solid var(--quantum-accent);
+}
+
+.version-badge::before {
+  content: 'v';
+}
+
+.main-nav ul {
+  display: flex;
+  list-style: none;
+  gap: 5px;
+}
+
+.main-nav li {
+  padding: 10px 15px;
+  border-radius: var(--quantum-radius);
+  cursor: pointer;
+  font-family: var(--font-quantum);
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.main-nav li:hover {
+  background: rgba(182, 46, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.main-nav li.active {
+  background: rgba(182, 46, 255, 0.2);
+  border: 1px solid var(--quantum-accent);
+  box-shadow: 0 0 15px rgba(182, 46, 255, 0.3);
+}
+
+.main-nav li i {
+  font-size: 1.1rem;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.btn {
+  padding: 8px 15px;
+  border: none;
+  border-radius: var(--quantum-radius);
+  font-family: var(--font-quantum);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-panic {
+  background: var(--gradient-danger);
+  color: white;
+  box-shadow: 0 0 15px rgba(255, 85, 85, 0.5);
+}
+
+.btn-panic:hover {
+  box-shadow: 0 0 25px rgba(255, 85, 85, 0.7);
+  transform: scale(1.05);
+}
+
+.btn-theme {
+  background: rgba(0, 243, 255, 0.1);
+  border: 1px solid var(--quantum-blue);
+  color: var(--quantum-blue);
+}
+
+.btn-theme:hover {
+  background: rgba(0, 243, 255, 0.2);
+}
+
+.btn-fullscreen {
+  background: rgba(0, 255, 170, 0.1);
+  border: 1px solid var(--quantum-green);
+  color: var(--quantum-green);
+}
+
+.btn-fullscreen:hover {
+  background: rgba(0, 255, 170, 0.2);
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 5px;
+}
+
+#user-status {
+  font-family: var(--font-quantum);
+  font-size: 0.9rem;
+}
+
+.security-level {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.security-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--quantum-green);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--quantum-green);
+}
+
+/* Квантовый HUD */
+.quantum-hud {
+  display: flex;
+  padding: 10px 30px;
+  background: rgba(18, 18, 18, 0.8);
+  border-bottom: var(--quantum-border);
+  backdrop-filter: blur(5px);
+  gap: 25px;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.hud-label {
+  font-family: var(--font-neural);
+  font-size: 0.8rem;
+  color: var(--quantum-blue);
+  opacity: 0.8;
+}
+
+.hud-value {
+  font-family: var(--font-quantum);
+  font-size: 1.1rem;
+  color: var(--quantum-green);
+}
+
+/* Основной контент */
+.main-content {
+  padding: 20px 30px;
+  flex: 1;
+}
+
+#module-container {
+  min-height: 60vh;
+}
+
+.dashboard-placeholder {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.dashboard-placeholder h2 {
+  font-family: var(--font-quantum);
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+  background: var(--gradient-quantum);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dashboard-placeholder p {
+  margin-bottom: 40px;
+  font-size: 1.1rem;
+  color: var(--quantum-blue);
+  opacity: 0.9;
+}
+
+.quick-access {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.quick-btn {
+  width: 180px;
+  height: 150px;
+  border-radius: var(--quantum-radius-lg);
+  background: rgba(182, 46, 255, 0.1);
+  border: 2px solid rgba(182, 46, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quick-btn:hover {
+  transform: translateY(-5px);
+  border-color: var(--quantum-accent);
+  box-shadow: 0 0 20px rgba(182, 46, 255, 0.3);
+}
+
+.quick-btn i {
+  font-size: 2.5rem;
+  background: var(--gradient-quantum);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.quick-btn span {
+  font-family: var(--font-quantum);
+  font-size: 1.1rem;
+  color: var(--quantum-accent);
+}
+
+.system-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.stat-card {
+  background: rgba(26, 26, 26, 0.8);
+  border: var(--quantum-border);
+  border-radius: var(--quantum-radius);
+  padding: 25px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--quantum-accent);
+  box-shadow: var(--shadow-quantum);
+}
+
+.stat-card h3 {
+  font-family: var(--font-quantum);
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: var(--quantum-blue);
+}
+
+.stat-value {
+  font-family: var(--font-quantum);
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin: 10px 0;
+  background: var(--gradient-quantum);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
+  font-family: var(--font-neural);
+  font-size: 0.9rem;
+  color: var(--quantum-green);
+  opacity: 0.8;
+}
+
+/* Боковая панель */
+.neural-sidebar {
+  width: 300px;
+  background: rgba(18, 18, 18, 0.9);
+  border-left: var(--quantum-border-glow);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  height: calc(100vh - 130px);
+  overflow-y: auto;
+  position: sticky;
+  top: 130px;
+}
+
+.sidebar-section {
+  background: rgba(26, 26, 26, 0.8);
+  border: var(--quantum-border);
+  border-radius: var(--quantum-radius);
+  padding: 20px;
+  box-shadow: var(--shadow-neural);
+}
+
+.sidebar-section h3 {
+  font-family: var(--font-quantum);
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: var(--quantum-blue);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.security-status {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.status-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: var(--quantum-border);
+}
+
+.status-label {
+  color: var(--quantum-blue);
+  opacity: 0.8;
+}
+
+.status-value {
+  font-weight: 600;
+}
+
+.status-ok {
+  color: var(--quantum-green);
+}
+
+.status-warning {
+  color: var(--quantum-yellow);
+}
+
+.status-error {
+  color: var(--quantum-red);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-number {
+  font-family: var(--font-quantum);
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: var(--gradient-quantum);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-family: var(--font-neural);
+  font-size: 0.85rem;
+  color: var(--quantum-blue);
+  opacity: 0.8;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.tool-btn {
+  padding: 15px;
+  border-radius: var(--quantum-radius);
+  background: rgba(182, 46, 255, 0.1);
+  border: 1px solid rgba(182, 46, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tool-btn:hover {
+  transform: translateY(-3px);
+  background: rgba(182, 46, 255, 0.2);
+  border-color: var(--quantum-accent);
+  box-shadow: 0 0 15px rgba(182, 46, 255, 0.3);
+}
+
+.tool-btn i {
+  font-size: 1.8rem;
+  background: var(--gradient-quantum);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tool-btn span {
+  font-family: var(--font-quantum);
+  font-size: 0.9rem;
+  color: var(--quantum-accent);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: var(--quantum-border);
+}
+
+.quantum-signature {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-quantum);
+  font-size: 0.9rem;
+  color: var(--quantum-blue);
+  margin-bottom: 10px;
+}
+
+.signature-divider {
+  color: var(--quantum-accent);
+}
+
+.quantum-id {
+  color: var(--quantum-green);
+  font-family: var(--font-neural);
+}
+
+.copyright {
+  text-align: center;
+  font-family: var(--font-neural);
+  font-size: 0.8rem;
+  color: var(--quantum-blue);
+  opacity: 0.7;
+}
+
+/* Футер */
+.quantum-footer {
+  background: rgba(10, 10, 10, 0.95);
+  border-top: var(--quantum-border-glow);
+  padding: 15px 30px;
+  font-family: var(--font-neural);
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-quantum);
+  font-size: 1.1rem;
+  color: var(--quantum-accent);
+}
+
+.footer-logo i {
+  font-size: 1.3rem;
+}
+
+.footer-links {
+  display: flex;
+  gap: 25px;
+}
+
+.footer-links a {
+  color: var(--quantum-blue);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.footer-links a:hover {
+  color: var(--quantum-accent);
+  transform: translateY(-2px);
+}
+
+.footer-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-neural);
+  font-size: 0.9rem;
+  color: var(--quantum-green);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--quantum-green);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--quantum-green);
+}
+
+/* Уведомления */
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  border-radius: var(--quantum-radius);
+  font-family: var(--font-neural);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 9999;
+  animation: slideIn 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.toast.success {
+  background: rgba(0, 255, 170, 0.2);
+  border-left: 4px solid var(--quantum-green);
+  box-shadow: 0 0 10px rgba(0, 255, 170, 0.1);
+}
+
+.toast.error {
+  background: rgba(255, 85, 85, 0.2);
+  border-left: 4px solid var(--quantum-red);
+  box-shadow: 0 0 10px rgba(255, 85, 85, 0.1);
+}
+
+.toast.warning {
+  background: rgba(255, 204, 0, 0.2);
+  border-left: 4px solid var(--quantum-yellow);
+  box-shadow: 0 0 10px rgba(255, 204, 0, 0.1);
+}
+
+.toast.info {
+  background: rgba(0, 243, 255, 0.2);
+  border-left: 4px solid var(--quantum-blue);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.1);
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* Панический оверлей */
+.panic-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panic-overlay.hidden {
+  display: none;
+}
+
+.panic-content {
+  text-align: center;
+  max-width: 600px;
+  padding: 40px;
+  background: rgba(255, 0, 0, 0.1);
+  border: 3px solid var(--quantum-red);
+  border-radius: var(--quantum-radius-lg);
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+}
+
+.panic-content h1 {
+  font-family: var(--font-quantum);
+  font-size: 2.5rem;
+  color: var(--quantum-red);
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+}
+
+.panic-countdown {
+  font-family: var(--font-quantum);
+  font-size: 4rem;
+  color: white;
+  margin: 20px 0;
+  text-shadow: 0 0 20px rgba(255, 85, 85, 0.7);
+}
+
+.btn-cancel {
+  background: linear-gradient(135deg, #00f3ff, #00ffaa);
+  color: black;
+  font-family: var(--font-quantum);
+  font-size: 1.1rem;
+  padding: 15px 40px;
+  margin-top: 20px;
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+}
+
+.btn-cancel:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px rgba(0, 243, 255, 0.7);
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+  .neural-sidebar {
+    position: relative;
+    top: 0;
+    height: auto;
+  }
+}
+
+@media (max-width: 992px) {
+  .main-content {
+    padding: 20px;
+  }
+  
+  .quantum-header {
+    padding: 15px 20px;
+  }
+  
+  .quantum-hud {
+    padding: 10px 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  
+  .hud-item {
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    grid-template-rows: auto auto 1fr auto;
+  }
+  
+  .sidebar-section h3 {
+    font-size: 1.1rem;
+  }
+  
+  .quick-access {
+    gap: 15px;
+  }
+  
+  .quick-btn {
+    width: 140px;
+    height: 120px;
+  }
+  
+  .quick-btn i {
+    font-size: 2rem;
+  }
+  
+  .quick-btn span {
+    font-size: 0.9rem;
+  }
+  
+  .tools-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  .tool-btn {
+    padding: 10px;
+  }
+  
+  .tool-btn i {
+    font-size: 1.3rem;
+  }
+  
+  .tool-btn span {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .main-nav ul {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  
+  .main-nav li {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+  }
+  
+  .main-nav li i {
+    font-size: 0.9rem;
+  }
+  
+  .header-actions {
+    gap: 10px;
+  }
+  
+  .btn {
+    padding: 6px 10px;
+    font-size: 0.8rem;
+  }
+  
+  .btn i {
+    font-size: 0.9rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .tools-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

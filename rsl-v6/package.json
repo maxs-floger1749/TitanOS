@@ -1,0 +1,15 @@
+{
+  "name": "rsl-v6",
+  "version": "6.0.0",
+  "description": "Квантово-безопасная криптосистема",
+  "main": "index.html",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "live-server --port=8080 --host=localhost"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  }
+}
