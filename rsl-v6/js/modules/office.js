@@ -217,8 +217,11 @@
           label.textContent = active === 'document' ? 'Текстовый документ' : active === 'spreadsheet' ? 'Таблица в формате CSV' : 'Заметки';
           rootEl.querySelectorAll('[data-tab]').forEach(button => button.setAttribute('aria-selected', String(button.dataset.tab === active)));
         } else {
-          editor.value = text;
-          workspace[active] = text;
+          const importedText = file.name.toLowerCase().endsWith('.html')
+            ? new DOMParser().parseFromString(text, 'text/html').body.textContent
+            : text;
+          editor.value = importedText;
+          workspace[active] = importedText;
         }
         persist();
       } catch (error) {
