@@ -29,6 +29,7 @@ test('rejects invalid collection shapes, non-point geometry, and out-of-range co
 test('requires source and observed timestamp and validates confidence', () => {
   assert.throws(() => parseGeoJSON(collection([point('a', 0, 0, { source: '' })])), /source/);
   assert.throws(() => parseGeoJSON(collection([point('a', 0, 0, { observedAt: 'sometime' })])), /observedAt/);
+  assert.throws(() => parseGeoJSON(collection([point('a', 0, 0, { observedAt: '2026-12-09 10:00:00' })])), /observedAt/);
   assert.throws(() => parseGeoJSON(collection([point('a', 0, 0, { confidence: 1.1 })])), /confidence/);
 });
 
