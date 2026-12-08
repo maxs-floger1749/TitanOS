@@ -175,7 +175,16 @@
       workspace[active] = editor.value;
       try {
         root.localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace));
-        status.textContent = 'Автосохранено локально · ' + new Date().toLocaleTimeString();
+        if (active === 'spreadsheet') {
+          try {
+            const rows = parseCSV(editor.value);
+            status.textContent = 'CSV корректен · ' + rows.length + ' строк · автосохранено локально';
+          } catch (error) {
+            status.textContent = 'Ошибка CSV: ' + String(error.message || 'неверный формат') + ' · данные сохранены';
+          }
+        } else {
+          status.textContent = 'Автосохранено локально · ' + new Date().toLocaleTimeString();
+        }
       } catch (error) {
         status.textContent = 'Автосохранение недоступно. Используйте экспорт проекта.';
       }
