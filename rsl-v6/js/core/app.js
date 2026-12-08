@@ -386,7 +386,7 @@ class RSLNApp {
     document.getElementById('module-container').innerHTML = `
       <div class="emergency-shutdown">
         <h1>🚨 СИСТЕМА ЭКСТРЕННО ОТКЛЮЧЕНА</h1>
-        <p>Все криптографические операции приостановлены</p>
+        <p>Интерфейс переведён в режим остановки. Данные и файлы не удаляются.</p>
         <p>Для восстановления работы требуется перезагрузка системы</p>
         <button class="btn btn-restart" onclick="location.reload()">
           <i class="fas fa-redo"></i> Перезагрузить систему
