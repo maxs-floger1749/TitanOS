@@ -30,3 +30,15 @@ test('invalid inputs and unsupported containers are rejected', async () => {
   await assert.rejects(() => globalThis.RSLNCrypto.encrypt('x'.repeat(1024 * 1024 + 1), 'correct horse battery staple'));
   await assert.rejects(() => globalThis.RSLNCrypto.decrypt({ format: 'other' }, 'correct horse battery staple'));
 });
+
+test('non-canonical and malformed Base64 container fields are rejected', async () => {
+  const envelope = await globalThis.RSLNCrypto.encrypt('private', 'correct horse battery staple');
+  for (const invalid of ['!!!!', 'AA=A', 'AA', 'AA==\\n', '____']) {
+    await assert.rejects(
+      () => globalThis.RSLNCrypto.decrypt({ ...envelope, salt: invalid }, 'correct horse battery staple')
+    );
+  }
+  await assert.rejects(
+    () => globalThis.RSLNCrypto.decrypt({ ...envelope, iv: 'A'.repeat(65) }, 'correct horse battery staple')
+  );
+});
