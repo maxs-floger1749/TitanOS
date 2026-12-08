@@ -176,8 +176,11 @@
         if (action === 'export-all') {
           downloadText('office-universal-project.json', JSON.stringify(workspace, null, 2), 'application/json;charset=utf-8');
         } else {
-          const ext = active === 'spreadsheet' ? 'csv' : 'txt';
-          downloadText('office-' + active + '.' + ext, editor.value, active === 'spreadsheet' ? 'text/csv;charset=utf-8' : 'text/plain;charset=utf-8');
+          const isDocument = active === 'document';
+          const ext = active === 'spreadsheet' ? 'csv' : isDocument ? 'html' : 'txt';
+          const body = isDocument ? createDocumentHTML(editor.value) : editor.value;
+          const mime = active === 'spreadsheet' ? 'text/csv;charset=utf-8' : isDocument ? 'text/html;charset=utf-8' : 'text/plain;charset=utf-8';
+          downloadText('office-' + active + '.' + ext, body, mime);
         }
       }
     });
