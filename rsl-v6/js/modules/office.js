@@ -144,7 +144,9 @@
         <button type="button" data-tab="notes" aria-selected="false">Заметки</button>
       </nav>
       <div class="office-toolbar">
-        <button type="button" data-action="undo" disabled>Отменить</button>\n        <button type="button" data-action="redo" disabled>Повторить</button>\n        <button type="button" data-action="save">Сохранить</button>
+        <button type="button" data-action="undo" disabled>Отменить</button>
+        <button type="button" data-action="redo" disabled>Повторить</button>
+        <button type="button" data-action="save">Сохранить</button>
         <button type="button" data-action="open">Открыть файл</button>
         <button type="button" data-action="export">Экспортировать раздел</button>\n        <button type="button" data-action="print">Печать / PDF</button>
         <button type="button" data-action="export-all">Экспортировать проект</button>
@@ -160,7 +162,20 @@
     const label = rootEl.querySelector('[data-label]');
     const status = rootEl.querySelector('[data-save-status]');
     const fileInput = rootEl.querySelector('[data-file]');
-    let active = 'document';\n    const histories = { document: createHistory(workspace.document), spreadsheet: createHistory(workspace.spreadsheet), notes: createHistory(workspace.notes) };\n\n    function refreshHistoryControls() {\n      rootEl.querySelector('[data-action=\"undo\"]').disabled = !histories[active].canUndo();\n      rootEl.querySelector('[data-action=\"redo\"]').disabled = !histories[active].canRedo();\n    }\n\n    function applyHistory(direction) {\n      editor.value = histories[active][direction]();\n      workspace[active] = editor.value;\n      persist();\n      refreshHistoryControls();\n    }
+    let active = 'document';
+    const histories = { document: createHistory(workspace.document), spreadsheet: createHistory(workspace.spreadsheet), notes: createHistory(workspace.notes) };
+
+    function refreshHistoryControls() {
+      rootEl.querySelector('[data-action=\"undo\"]').disabled = !histories[active].canUndo();
+      rootEl.querySelector('[data-action=\"redo\"]').disabled = !histories[active].canRedo();
+    }
+
+    function applyHistory(direction) {
+      editor.value = histories[active][direction]();
+      workspace[active] = editor.value;
+      persist();
+      refreshHistoryControls();
+    }
 
     function persist() {
       workspace[active] = editor.value;
@@ -190,7 +205,9 @@
       if (!button || !rootEl.contains(button)) return;
       if (button.dataset.tab) { persist(); switchTab(button.dataset.tab); return; }
       const action = button.dataset.action;
-      if (action === 'undo') { applyHistory('undo'); return; }\n      if (action === 'redo') { applyHistory('redo'); return; }\n      if (action === 'save') { persist(); return; }
+      if (action === 'undo') { applyHistory('undo'); return; }
+      if (action === 'redo') { applyHistory('redo'); return; }
+      if (action === 'save') { persist(); return; }
       if (action === 'open') { fileInput.click(); return; }
       if (action === 'print') { root.print(); return; }
       if (action === 'export' || action === 'export-all') {
