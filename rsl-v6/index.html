@@ -440,12 +440,80 @@
       }
     }
     
+    function requestPassphrase(title) {
+      return new Promise(resolve => {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'crypto-passphrase-dialog';
+        dialog.style.cssText = 'max-width:min(420px,calc(100vw - 32px));width:calc(100% - 32px);border:1px solid #6b7280;border-radius:12px;padding:22px;background:#111827;color:#f9fafb;box-shadow:0 20px 60px #0008;';
+        const form = document.createElement('form');
+        form.method = 'dialog';
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        heading.style.cssText = 'font-size:1.15rem;font-weight:700;margin:0 0 14px;';
+        const input = document.createElement('input');
+        input.type = 'password';
+        input.required = true;
+        input.minLength = 12;
+        input.maxLength = 1024;
+        input.autocomplete = 'current-password';
+        input.placeholder = 'Не менее 12 символов';
+        input.setAttribute('aria-label', 'Парольная фраза');
+        input.style.cssText = 'box-sizing:border-box;width:100%;padding:12px;border-radius:8px;background:#030712;color:white;border:1px solid #6b7280;';
+        const error = document.createElement('p');
+        error.setAttribute('role', 'alert');
+        error.style.cssText = 'color:#fca5a5;min-height:1.2em;font-size:.85rem;';
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display:flex;justify-content:flex-end;gap:8px;margin-top:12px;';
+        const cancel = document.createElement('button');
+        cancel.type = 'button';
+        cancel.textContent = 'Отмена';
+        const submit = document.createElement('button');
+        submit.type = 'submit';
+        submit.textContent = 'Продолжить';
+        for (const button of [cancel, submit]) {
+          button.style.cssText = 'padding:9px 14px;border-radius:8px;border:1px solid #6b7280;background:#1f2937;color:white;cursor:pointer;';
+        }
+        actions.append(cancel, submit);
+        form.append(heading, input, error, actions);
+        dialog.appendChild(form);
+        let settled = false;
+        const finish = value => {
+          if (settled) return;
+          settled = true;
+          if (dialog.open) dialog.close();
+          dialog.remove();
+          resolve(value);
+        };
+        cancel.addEventListener('click', () => finish(null));
+        form.addEventListener('submit', event => {
+          event.preventDefault();
+          if (input.value.length < 12) {
+            error.textContent = 'Парольная фраза должна содержать не менее 12 символов.';
+            input.focus();
+            return;
+          }
+          finish(input.value);
+          input.value = '';
+        });
+        dialog.addEventListener('close', () => finish(null));
+        document.body.appendChild(dialog);
+        if (typeof dialog.showModal !== 'function') {
+          dialog.remove();
+          resolve(null);
+          showToast('Этот браузер не поддерживает защищённый диалог.', 'error');
+          return;
+        }
+        dialog.showModal();
+        input.focus();
+      });
+    }
+
     async function encryptData() {
       try {
         if (!window.RSLNCrypto) throw new Error('Криптографический модуль не загружен.');
         const plaintext = window.prompt('Текст для шифрования (до 1 МБ):');
         if (plaintext === null) return;
-        const passphrase = window.prompt('Парольная фраза (не менее 12 символов):');
+        const passphrase = await requestPassphrase('Введите парольную фразу для шифрования');
         if (passphrase === null) return;
         const envelope = await window.RSLNCrypto.encrypt(plaintext, passphrase);
         const serialized = JSON.stringify(envelope, null, 2);
@@ -465,7 +533,7 @@
         if (raw === null) return;
         if (raw.length > 2 * 1024 * 1024) throw new Error('Контейнер превышает допустимый размер.');
         const envelope = JSON.parse(raw);
-        const passphrase = window.prompt('Введите парольную фразу:');
+        const passphrase = await requestPassphrase('Введите парольную фразу для расшифровки');
         if (passphrase === null) return;
         const plaintext = await window.RSLNCrypto.decrypt(envelope, passphrase);
         const output = document.getElementById('crypto-output');
