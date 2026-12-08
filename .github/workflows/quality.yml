@@ -16,6 +16,7 @@ jobs:
           node-version: "22"
       - name: Check JavaScript syntax
         run: |
+          node --check rsl-v6/js/core/crypto.js
           node --check rsl-v6/js/core/app.js
           node --check rsl-v6/js/utils.js
       - name: Run cryptography and utility tests
