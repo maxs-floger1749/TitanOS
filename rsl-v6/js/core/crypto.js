@@ -26,8 +26,22 @@
     if (typeof value !== 'string' || value.length > maxLength) {
       throw new Error('Некорректное поле контейнера.');
     }
-    const binary = root.atob(value);
-    return Uint8Array.from(binary, char => char.charCodeAt(0));
+    // Accept only canonical RFC 4648 Base64; reject whitespace, URL-safe
+    // variants, missing padding and alternate encodings before parsing.
+    if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value)) {
+      throw new Error('Некорректная кодировка Base64.');
+    }
+    let binary;
+    try {
+      binary = root.atob(value);
+    } catch {
+      throw new Error('Некорректная кодировка Base64.');
+    }
+    const bytes = Uint8Array.from(binary, char => char.charCodeAt(0));
+    if (toBase64(bytes) !== value) {
+      throw new Error('Неканоническая кодировка Base64.');
+    }
+    return bytes;
   }
 
   async function deriveKey(passphrase, salt, usages) {
@@ -35,13 +49,18 @@
     if (typeof passphrase !== 'string' || passphrase.length < 12 || passphrase.length > 1024) {
       throw new Error('Парольная фраза должна содержать от 12 до 1024 символов.');
     }
-    const material = await crypto.subtle.importKey(
-      'raw', new TextEncoder().encode(passphrase), 'PBKDF2', false, ['deriveKey']
-    );
-    return crypto.subtle.deriveKey(
-      { name: 'PBKDF2', salt, iterations: ITERATIONS, hash: 'SHA-256' },
-      material, { name: 'AES-GCM', length: 256 }, false, usages
-    );
+    const passwordBytes = new TextEncoder().encode(passphrase);
+    try {
+      const material = await crypto.subtle.importKey(
+        'raw', passwordBytes, 'PBKDF2', false, ['deriveKey']
+      );
+      return await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: ITERATIONS, hash: 'SHA-256' },
+        material, { name: 'AES-GCM', length: 256 }, false, usages
+      );
+    } finally {
+      passwordBytes.fill(0);
+    }
   }
 
   async function encrypt(plaintext, passphrase) {
