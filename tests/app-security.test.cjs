@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const source = fs.readFileSync('rsl-v6/js/core/app.js', 'utf8');
+const html = fs.readFileSync('rsl-v6/index.html', 'utf8');
 
 test('module loading rejects unknown identifiers before rendering', () => {
   assert.match(source, /const allowedModules = new Set\(\[/);
