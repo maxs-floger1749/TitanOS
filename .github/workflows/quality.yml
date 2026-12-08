@@ -1,4 +1,4 @@
-name: Quality checks (updated)
+name: Quality checks (crypto and browser utilities)
 
 on:
   push:
