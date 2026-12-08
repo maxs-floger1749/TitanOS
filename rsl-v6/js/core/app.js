@@ -343,38 +343,22 @@ class RSLNApp {
   
   // Инициализация системного мониторинга
   initSystemMonitor() {
-    setInterval(() => {
-      // Симуляция использования CPU
-      const cpuUsage = Math.floor(Math.random() * 30) + 10;
-      document.getElementById('cpu-usage').textContent = `${cpuUsage}%`;
-      
-      // Симуляция использования памяти
-      const memoryUsage = (Math.random() * 200 + 100).toFixed(1);
-      document.getElementById('memory-usage').textContent = `${memoryUsage} MB`;
-      
-      // Симуляция сетевого статуса
-      const statuses = ['Защищено', 'Контролируется', 'Нормальная активность'];
-      const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
-      document.getElementById('network-status').textContent = randomStatus;
-      
-      // Симуляция квантовых операций
-      if (Math.random() > 0.7) {
-        this.stats.quantumOperations++;
-        document.getElementById('quantum-ops').textContent = this.stats.quantumOperations;
-      }
-      
-      // Симуляция точности ИИ
-      const aiAccuracy = Math.floor(Math.random() * 15) + 85;
-      document.getElementById('ai-accuracy').textContent = `${aiAccuracy}%`;
-      
-      // Обновление статистики каждые 5 секунд
-      if (Math.random() > 0.8) {
-        this.updateDashboardStats();
-      }
-      
-    }, 2000);
+    // Browser pages cannot reliably inspect host CPU/RAM or verify network security.
+    // Show unavailable values instead of fabricated random telemetry.
+    const unavailable = {
+      'cpu-usage': 'Н/Д',
+      'memory-usage': 'Н/Д',
+      'network-status': 'Не проверено',
+      'ai-accuracy': 'Н/Д'
+    };
+    for (const [id, value] of Object.entries(unavailable)) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    }
+    const quantumOps = document.getElementById('quantum-ops');
+    if (quantumOps) quantumOps.textContent = String(this.stats.quantumOperations);
   }
-  
+
   // Активация безопасного режима
   activateSafeMode() {
     console.log('🛡️ Активация безопасного режима');
