@@ -182,6 +182,7 @@ class RSLNApp {
       }, 800);
       
     } catch (error) {
+      if (requestId !== this._moduleLoadRequestId) return;
       console.error(`❌ Ошибка загрузки модуля ${moduleName}:`, error);
       const container = document.getElementById('module-container');
       if (container) {
