@@ -29,7 +29,8 @@
     document.body.appendChild(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    // Keep the object URL alive briefly so browsers can start the download.
+    root.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function mount(container) {
@@ -126,8 +127,9 @@
         if (file.name.toLowerCase().endsWith('.json')) {
           const imported = parseWorkspace(JSON.parse(text));
           Object.assign(workspace, imported);
-          switchTab(active);
           editor.value = workspace[active];
+          label.textContent = active === 'document' ? 'Текстовый документ' : active === 'spreadsheet' ? 'Таблица в формате CSV' : 'Заметки';
+          rootEl.querySelectorAll('[data-tab]').forEach(button => button.setAttribute('aria-selected', String(button.dataset.tab === active)));
         } else {
           editor.value = text;
           workspace[active] = text;
