@@ -43,8 +43,8 @@ test('random integers stay within inclusive bounds', () => {
 });
 
 test('invalid random ranges are rejected', () => {
-  assert.throws(() => utils.generateRandomNumber(5, 4), RangeError);
-  assert.throws(() => utils.generateRandomString(-1), RangeError);
+  assert.throws(() => utils.generateRandomNumber(5, 4), error => error && error.name === 'RangeError');
+  assert.throws(() => utils.generateRandomString(-1), error => error && error.name === 'RangeError');
 });
 
 test('debug logger is safe in a browser without process.env', () => {
