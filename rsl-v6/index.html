@@ -310,18 +310,14 @@
       const loadingStatus = document.querySelector('.loading-status');
       
       const loadingSteps = [
-        "Инициализация квантовых процессоров...",
-        "Загрузка криптографических модулей...",
-        "Активация нейронной сети...",
-        "Проверка системной безопасности...",
-        "Запуск квантового генератора случайных чисел...",
-        "Инициализация постквантовых алгоритмов...",
-        "Активация режима квантовой устойчивости...",
-        "Финальная проверка систем безопасности..."
+        "Подготовка интерфейса...",
+        "Проверка доступности браузерных API...",
+        "Загрузка интерфейсных модулей...",
+        "Завершение запуска..."
       ];
       
       const interval = setInterval(() => {
-        progress += Math.floor(Math.random() * 10) + 5;
+        progress += 10;
         if (progress >= 100) {
           progress = 100;
           clearInterval(interval);
@@ -338,12 +334,12 @@
         }
         
         progressBar.style.width = `${progress}%`;
-        loadingStatus.textContent = loadingSteps[Math.floor(progress / 15)] || "Финальная инициализация систем...";
+        loadingStatus.textContent = loadingSteps[Math.min(loadingSteps.length - 1, Math.floor(progress / 30))] || "Финальная инициализация систем...";
       }, 200);
       
       // Обработчик режима паники
       document.getElementById('panic-btn').addEventListener('click', function() {
-        if (confirm('🚨 АКТИВИРОВАТЬ КВАНТОВЫЙ СБРОС?\nВсе данные будут квантово-стираемы.')) {
+        if (confirm('Показать аварийный экран и остановить интерфейс? Файлы и данные автоматически не удаляются.')) {
           activateQuantumPanic();
         }
       });
@@ -443,35 +439,75 @@
       }
     }
     
-    // Генерация надежного пароля
-    function generatePassword() {
+    // Генерация пароля с криптографической случайностью и без modulo bias.
+    async function generatePassword() {
       const length = 24;
       const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]:;?><,./-=';
-      let password = '';
-      
-      for (let i = 0; i < length; i++) {
-        const randomIndex = Math.floor(Math.random() * charset.length);
-        password += charset.charAt(randomIndex);
+      if (!window.crypto || !window.crypto.getRandomValues) {
+        showToast('Криптографический генератор браузера недоступен.', 'error');
+        return;
       }
-      
-      navigator.clipboard.writeText(password).then(() => {
-        showToast('✅ Надежный пароль скопирован в буфер обмена', 'success');
-      });
+      const cutoff = Math.floor(256 / charset.length) * charset.length;
+      let password = '';
+      while (password.length < length) {
+        const bytes = new Uint8Array(64);
+        window.crypto.getRandomValues(bytes);
+        for (const byte of bytes) {
+          if (byte < cutoff) password += charset[byte % charset.length];
+          if (password.length === length) break;
+        }
+      }
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Буфер обмена недоступен');
+        await navigator.clipboard.writeText(password);
+        showToast('Криптографически случайный пароль скопирован.', 'success');
+      } catch (error) {
+        window.prompt('Скопируйте сгенерированный пароль:', password);
+      }
     }
-    
-    // Показать информацию о системе
+
+    async function hashText() {
+      const value = window.prompt('Введите текст для вычисления SHA-256:');
+      if (value === null) return;
+      if (!window.crypto || !window.crypto.subtle) {
+        showToast('Web Crypto недоступен. Откройте страницу через HTTPS или localhost.', 'error');
+        return;
+      }
+      const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+      const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+      try {
+        await navigator.clipboard.writeText(hash);
+        showToast('SHA-256 вычислен и скопирован: ' + hash, 'success');
+      } catch (error) {
+        window.prompt('SHA-256:', hash);
+      }
+    }
+
+    function checkSecurity() {
+      const secure = window.isSecureContext === true;
+      const cryptoAvailable = !!(window.crypto && window.crypto.getRandomValues && window.crypto.subtle);
+      const message = 'Web Crypto: ' + (cryptoAvailable ? 'доступен' : 'недоступен') + '. Secure Context: ' + (secure ? 'да' : 'нет') + '. Это проверка API браузера, не аудит приложения.';
+      showToast(message, cryptoAvailable && secure ? 'success' : 'warning');
+    }
+
+    function visualizeEncryption() {
+      showToast('Визуализация пока демонстрационная: реальный процесс шифрования здесь не выполняется.', 'warning');
+    }
+
+    // Показать достоверную информацию о системе
     function showAbout() {
-      alert(`RSLN v6.0\n\nКвантово-безопасная криптографическая система\nВоенный уровень защиты\n\nRussian Secret Line Network © 2026`);
+      alert('RSLN v6.0 DEMO\\n\\nДемонстрационный интерфейс браузерных инструментов.\\nНе является сертифицированной или аудированной криптографической системой.\\n\\nRussian Secret Line Network © 2026');
     }
-    
-    // Универсальная функция для показа уведомлений
+
+    // Уведомления: пользовательский текст добавляется как textContent, не HTML.
     function showToast(message, type = 'info') {
       const toast = document.createElement('div');
       toast.className = `toast ${type}`;
-      toast.innerHTML = `
-        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'times-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
-        <span>${message}</span>
-      `;
+      const icon = document.createElement('i');
+      icon.className = 'fas fa-' + (type === 'success' ? 'check-circle' : type === 'error' ? 'times-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle');
+      const text = document.createElement('span');
+      text.textContent = String(message);
+      toast.append(icon, text);
       
       document.body.appendChild(toast);
       
