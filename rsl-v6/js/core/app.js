@@ -133,6 +133,14 @@ class RSLNApp {
   
   // Загрузка модуля
   async loadModule(moduleName) {
+    const allowedModules = new Set([
+      'dashboard', 'crypto', 'stego', 'keys', 'quantum',
+      'network', 'ai', 'visualization'
+    ]);
+    if (typeof moduleName !== 'string' || !allowedModules.has(moduleName)) {
+      showToast('❌ Неизвестный модуль', 'error');
+      return;
+    }
     try {
       console.log(`📥 Загрузка модуля: ${moduleName}`);
       showToast(`📥 Загрузка модуля: ${moduleName}`, 'info');
@@ -171,16 +179,25 @@ class RSLNApp {
       
     } catch (error) {
       console.error(`❌ Ошибка загрузки модуля ${moduleName}:`, error);
-      document.getElementById('module-container').innerHTML = `
-        <div class="module-error">
-          <h2><i class="fas fa-exclamation-triangle"></i> Ошибка загрузки модуля</h2>
-          <p>Модуль "${moduleName}" не может быть загружен</p>
-          <p class="error-details">${error.message}</p>
-          <button class="btn btn-primary" onclick="window.rslApp.loadModule('dashboard')">
-            <i class="fas fa-tachometer-alt"></i> Вернуться на дашборд
-          </button>
-        </div>
-      `;
+      const container = document.getElementById('module-container');
+      if (container) {
+        const panel = document.createElement('div');
+        panel.className = 'module-error';
+        const heading = document.createElement('h2');
+        heading.textContent = 'Ошибка загрузки модуля';
+        const message = document.createElement('p');
+        message.textContent = 'Не удалось загрузить выбранный модуль.';
+        const details = document.createElement('p');
+        details.className = 'error-details';
+        details.textContent = error && error.message ? String(error.message) : 'Неизвестная ошибка';
+        const button = document.createElement('button');
+        button.className = 'btn btn-primary';
+        button.type = 'button';
+        button.textContent = 'Вернуться на дашборд';
+        button.addEventListener('click', () => this.loadModule('dashboard'));
+        panel.append(heading, message, details, button);
+        container.replaceChildren(panel);
+      }
     }
   }
   
