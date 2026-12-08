@@ -19,5 +19,7 @@ jobs:
           node --check rsl-v6/js/core/crypto.js
           node --check rsl-v6/js/core/app.js
           node --check rsl-v6/js/utils.js
+      - name: Check inline browser script syntax
+        run: node tests/check-inline.cjs
       - name: Run cryptography and utility tests
         run: node --test tests/*.test.cjs
