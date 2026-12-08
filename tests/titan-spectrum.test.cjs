@@ -27,3 +27,15 @@ test('rejects invalid sample rates, non-finite values, and excessive sample coun
   assert.throws(() => analyze([1,2,3,4,5,6,7,Infinity], 10), /finite numbers/);
   assert.throws(() => analyze(new Array(4097).fill(0), 10), /between 8 and 4096/);
 });
+
+test('Titan HTML page loads the spectrum module and compiles its inline script', () => {
+  const fs = require('node:fs');
+  const vm = require('node:vm');
+  const html = fs.readFileSync('titan.html', 'utf8');
+  assert.match(html, /<script src="\.\/js\/titan-spectrum\.js"><\/script>/);
+  assert.match(html, /window\.TitanSpectrum\.analyze/);
+  const inline = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
+    .filter(match => !/\\bsrc\\s*=/.test(match[1]));
+  assert.equal(inline.length, 1);
+  assert.doesNotThrow(() => new vm.Script(inline[0][2]));
+});
