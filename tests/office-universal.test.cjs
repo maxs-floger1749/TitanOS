@@ -87,3 +87,33 @@ test('office print handler is valid JavaScript and uses the browser print dialog
   assert.match(source, /if \(action === 'print'\) \{ root\.print\(\); return; \}/);
   assert.doesNotMatch(source, /return;\\\\n\s+if \(action === 'export'/);
 });
+
+
+test('bounded Office history supports undo, redo, and discards the redo branch after new edits', () => {
+  const history = office.createHistory('a', 4);
+  history.push('ab');
+  history.push('abc');
+  assert.equal(history.canUndo(), true);
+  assert.equal(history.undo(), 'ab');
+  assert.equal(history.canRedo(), true);
+  history.push('ax');
+  assert.equal(history.canRedo(), false);
+  assert.equal(history.redo(), 'ax');
+  assert.equal(history.undo(), 'a');
+});
+
+test('Office history enforces a safe finite history limit', () => {
+  assert.throws(() => office.createHistory('', 1), /2 to 500/);
+  const history = office.createHistory('0', 3);
+  history.push('1'); history.push('2'); history.push('3');
+  assert.equal(history.undo(), '2');
+  assert.equal(history.undo(), '1');
+  assert.equal(history.undo(), '1');
+});
+
+test('Office exposes undo and redo controls for each local editor section', () => {
+  assert.match(source, /data-action="undo"/);
+  assert.match(source, /data-action="redo"/);
+  assert.match(source, /histories\[active\]\.push\(editor\.value\)/);
+  assert.match(source, /refreshHistoryControls\(\)/);
+});
