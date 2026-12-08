@@ -421,9 +421,16 @@ window.rslApp = null;
 
 // Функция для активации квантового режима паники
 function activateQuantumPanic() {
-  if (window.rslApp && window.rslApp.emergencyShutdown) {
-    window.rslApp.emergencyShutdown();
-  } else {
-    document.body.innerHTML = '<div class="emergency-screen"><h1>🚨 КВАНТОВЫЙ СБРОС АКТИВИРОВАН</h1><p>Все данные уничтожены</p></div>';
+  if (window.rslApp && typeof window.rslApp.activateSafeMode === 'function') {
+    window.rslApp.activateSafeMode();
+    return;
   }
+  const notice = document.createElement('div');
+  notice.className = 'emergency-screen';
+  const heading = document.createElement('h1');
+  heading.textContent = 'Безопасный режим';
+  const message = document.createElement('p');
+  message.textContent = 'Интерфейс остановлен. Файлы и пользовательские данные не удалялись.';
+  notice.append(heading, message);
+  document.body.replaceChildren(notice);
 }
