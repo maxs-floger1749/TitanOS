@@ -8,6 +8,26 @@
     return { version: 1, document: '', spreadsheet: 'Название,Количество,Примечание\nПример,1,Измените эту строку', notes: '' };
   }
 
+  function createHistory(initialValue, limit = 100) {
+    if (!Number.isInteger(limit) || limit < 2 || limit > 500) throw new TypeError('History limit must be an integer from 2 to 500.');
+    let entries = [String(initialValue ?? '')];
+    let index = 0;
+    return Object.freeze({
+      push(value) {
+        const next = String(value ?? '');
+        if (entries[index] === next) return;
+        entries = entries.slice(0, index + 1);
+        entries.push(next);
+        if (entries.length > limit) entries.shift();
+        index = entries.length - 1;
+      },
+      undo() { if (index > 0) index -= 1; return entries[index]; },
+      redo() { if (index < entries.length - 1) index += 1; return entries[index]; },
+      canUndo() { return index > 0; },
+      canRedo() { return index < entries.length - 1; }
+    });
+  }
+
   function parseCSV(input) {
     if (typeof input !== 'string') throw new TypeError('CSV должен быть текстом.');
     if (input.length === 0) return [];
@@ -124,7 +144,7 @@
         <button type="button" data-tab="notes" aria-selected="false">Заметки</button>
       </nav>
       <div class="office-toolbar">
-        <button type="button" data-action="save">Сохранить</button>
+        <button type="button" data-action="undo" disabled>Отменить</button>\n        <button type="button" data-action="redo" disabled>Повторить</button>\n        <button type="button" data-action="save">Сохранить</button>
         <button type="button" data-action="open">Открыть файл</button>
         <button type="button" data-action="export">Экспортировать раздел</button>\n        <button type="button" data-action="print">Печать / PDF</button>
         <button type="button" data-action="export-all">Экспортировать проект</button>
@@ -140,7 +160,7 @@
     const label = rootEl.querySelector('[data-label]');
     const status = rootEl.querySelector('[data-save-status]');
     const fileInput = rootEl.querySelector('[data-file]');
-    let active = 'document';
+    let active = 'document';\n    const histories = { document: createHistory(workspace.document), spreadsheet: createHistory(workspace.spreadsheet), notes: createHistory(workspace.notes) };\n\n    function refreshHistoryControls() {\n      rootEl.querySelector('[data-action=\"undo\"]').disabled = !histories[active].canUndo();\n      rootEl.querySelector('[data-action=\"redo\"]').disabled = !histories[active].canRedo();\n    }\n\n    function applyHistory(direction) {\n      editor.value = histories[active][direction]();\n      workspace[active] = editor.value;\n      persist();\n      refreshHistoryControls();\n    }
 
     function persist() {
       workspace[active] = editor.value;
@@ -169,7 +189,7 @@
       if (!button || !rootEl.contains(button)) return;
       if (button.dataset.tab) { persist(); switchTab(button.dataset.tab); return; }
       const action = button.dataset.action;
-      if (action === 'save') { persist(); return; }
+      if (action === 'undo') { applyHistory('undo'); return; }\n      if (action === 'redo') { applyHistory('redo'); return; }\n      if (action === 'save') { persist(); return; }
       if (action === 'open') { fileInput.click(); return; }
       if (action === 'print') { root.print(); return; }
       if (action === 'export' || action === 'export-all') {
@@ -245,5 +265,5 @@
     }
   }
 
-  root.OfficeUniversal = Object.freeze({ mount, createWorkspace, parseWorkspace, parseCSV, serializeCSV, createDocumentHTML, escapeHTML, loadWorkspace });
+  root.OfficeUniversal = Object.freeze({ mount, createWorkspace, createHistory, parseWorkspace, parseCSV, serializeCSV, createDocumentHTML, escapeHTML, loadWorkspace });
 })(window);
