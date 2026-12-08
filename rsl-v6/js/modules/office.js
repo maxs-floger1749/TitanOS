@@ -181,6 +181,7 @@
       editor.placeholder = tab === 'spreadsheet' ? 'Заголовок 1,Заголовок 2\nЗначение 1,Значение 2' : 'Начните вводить текст…';
       rootEl.querySelectorAll('[data-tab]').forEach(button => button.setAttribute('aria-selected', String(button.dataset.tab === tab)));
       status.textContent = tab === 'spreadsheet' ? 'CSV: значения разделяются запятыми; кавычки поддерживаются при экспорте без преобразования.' : 'Локальная рабочая область';
+      refreshHistoryControls();
       editor.focus();
     }
 
@@ -208,6 +209,8 @@
 
     editor.addEventListener('input', () => {
       workspace[active] = editor.value;
+      histories[active].push(editor.value);
+      refreshHistoryControls();
       try {
         root.localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace));
         if (active === 'spreadsheet') {
