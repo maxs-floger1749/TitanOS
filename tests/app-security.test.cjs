@@ -33,3 +33,10 @@ test('unused remote libraries and remote font fetches stay out of the core page'
   assert.equal(html.includes('js/core/crypto.js'), true);
   assert.equal(html.includes('js/core/app.js'), true);
 });
+
+test('all linked local stylesheets exist and broken PWA/WASM placeholders stay absent', () => {
+  for (const asset of ['css/main.css', 'css/themes/matrix.css', 'css/themes/dark.css', 'css/animations.css', 'css/responsive.css']) {
+    assert.equal(fs.existsSync('rsl-v6/' + asset), true, asset + ' should exist');
+  }
+  assert.doesNotMatch(html, /manifest\\.json|apple-touch-icon|wasm\\/crypto\\.wasm/);
+});
