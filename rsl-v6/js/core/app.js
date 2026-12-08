@@ -216,67 +216,38 @@ class RSLNApp {
   getModuleDescription(moduleName) {
     const descriptions = {
       'crypto': 'Локальное шифрование AES-256-GCM с выводом ключа из парольной фразы через PBKDF2-SHA-256',
-      'stego': 'Скрытие информации в медиафайлах с адаптивным кодированием',
-      'keys': 'Генерация, хранение и управление криптографическими ключами',
-      'quantum': 'Квантовое распределение ключей и постквантовые алгоритмы',
-      'network': 'Безопасное P2P взаимодействие и защищенная передача данных',
-      'ai': 'Анализ угроз и автоматическая оптимизация безопасности с помощью ИИ',
-      'visualization': '3D визуализация криптографических процессов и данных'
+      'stego': 'Не реализовано: инструменты стеганографии пока недоступны.',
+      'keys': 'Не реализовано: постоянное хранилище ключей и управление ими пока недоступны.',
+      'quantum': 'Не реализовано: приложение не выполняет QKD и не использует постквантовые алгоритмы.',
+      'network': 'Не реализовано: защищённый P2P-канал и сетевой протокол отсутствуют.',
+      'ai': 'Не реализовано: AI-анализ угроз и автоматическая оптимизация отсутствуют.',
+      'visualization': 'Не реализовано: интерактивная визуализация криптографических процессов пока отсутствует.'
     };
     return descriptions[moduleName] || 'Модуль без описания';
   }
   
   // Получение элементов управления для модуля
   getModuleControls(moduleName) {
-    switch(moduleName) {
-      case 'crypto':
-        return `
-          <button class="btn btn-crypto" onclick="encryptData()">
-            <i class="fas fa-lock"></i> Зашифровать
-          </button>
-          <button class="btn btn-decrypt" onclick="decryptData()">
-            <i class="fas fa-unlock"></i> Расшифровать
-          </button>
-          <button class="btn btn-generate" onclick="generatePassword()">
-            <i class="fas fa-key"></i> Создать пароль
-          </button>
-        `;
-      case 'stego':
-        return `
-          <button class="btn btn-primary" onclick="hideMessage()">
-            <i class="fas fa-eye-slash"></i> Скрыть сообщение
-          </button>
-          <button class="btn btn-secondary" onclick="extractMessage()">
-            <i class="fas fa-eye"></i> Извлечь сообщение
-          </button>
-          <button class="btn btn-info" onclick="analyzeStego()">
-            <i class="fas fa-search"></i> Анализировать
-          </button>
-        `;
-      case 'quantum':
-        return `
-          <button class="btn btn-quantum" onclick="simulateQKD()">
-            <i class="fas fa-atom"></i> Симуляция QKD
-          </button>
-          <button class="btn btn-random" onclick="generateQuantumRandom()">
-            <i class="fas fa-dice"></i> Квантовый ГСЧ
-          </button>
-          <button class="btn btn-postquantum" onclick="testPostQuantum()">
-            <i class="fas fa-shield-alt"></i> Постквантовые алгоритмы
-          </button>
-        `;
-      default:
-        return `
-          <button class="btn btn-primary">
-            <i class="fas fa-play"></i> Запустить
-          </button>
-          <button class="btn btn-secondary">
-            <i class="fas fa-cogs"></i> Настроить
-          </button>
-        `;
+    if (moduleName === 'crypto') {
+      return `
+        <button class="btn btn-crypto" onclick="encryptData()">
+          <i class="fas fa-lock"></i> Зашифровать
+        </button>
+        <button class="btn btn-decrypt" onclick="decryptData()">
+          <i class="fas fa-unlock"></i> Расшифровать
+        </button>
+        <button class="btn btn-generate" onclick="generatePassword()">
+          <i class="fas fa-key"></i> Создать пароль
+        </button>
+      `;
     }
+    return `
+      <button class="btn btn-secondary" type="button" disabled aria-disabled="true">
+        <i class="fas fa-hourglass-half"></i> Модуль ещё не реализован
+      </button>
+    `;
   }
-  
+
   // Загрузка дашборда
   loadDashboard() {
     const container = document.getElementById('module-container');
