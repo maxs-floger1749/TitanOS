@@ -14,3 +14,10 @@ test('module error details are inserted as text, not HTML', () => {
   assert.match(source, /container\.replaceChildren\(panel\)/);
   assert.doesNotMatch(source, /error-details">\$\{error\.message\}/);
 });
+
+
+test('newer module navigation invalidates stale delayed renders', () => {
+  assert.match(source, /const requestId = \(this\._moduleLoadRequestId \|\| 0\) \+ 1/);
+  assert.match(source, /this\._moduleLoadRequestId = requestId/);
+  assert.match(source, /if \(requestId !== this\._moduleLoadRequestId\) return/);
+});
