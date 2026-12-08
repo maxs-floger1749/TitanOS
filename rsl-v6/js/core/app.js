@@ -6,9 +6,9 @@ class RSLNApp {
     // Версия и идентификаторы системы
     this.version = '6.0.0-QUANTUM';
     this.sessionId = this.generateQuantumId();
-    this.quantumMode = true;
-    this.neuralActive = true;
-    this.securityLevel = 'QUANTUM';
+    this.quantumMode = false;
+    this.neuralActive = false;
+    this.securityLevel = 'BASIC';
     
     // Статистика системы
     this.stats = {
@@ -312,11 +312,11 @@ class RSLNApp {
           <div class="alerts-container">
             <div class="alert-item alert-info">
               <i class="fas fa-info-circle"></i>
-              <span>Система работает в штатном режиме</span>
+              <span>Демонстрационный режим: системные проверки не выполнялись</span>
             </div>
             <div class="alert-item alert-success">
               <i class="fas fa-check-circle"></i>
-              <span>Последняя проверка безопасности пройдена</span>
+              <span>Безопасность не подтверждена независимым аудитом</span>
             </div>
           </div>
         </div>
@@ -337,8 +337,10 @@ class RSLNApp {
     document.getElementById('ai-analyses').textContent = this.stats.neuralAnalyses;
     
     // Обновление статуса в сайдбаре
-    document.getElementById('modules-status').textContent = `15/15`;
-    document.getElementById('system-id').textContent = `Q-ID:${this.sessionId.slice(0, 8)}`;
+    const modulesStatus = document.getElementById('modules-status');
+    if (modulesStatus) modulesStatus.textContent = 'Не проверено';
+    const systemId = document.getElementById('system-id');
+    if (systemId) systemId.textContent = `ID:${this.sessionId.slice(0, 8)}`;
   }
   
   // Инициализация системного мониторинга
@@ -402,15 +404,15 @@ class RSLNApp {
   
   // Обновление статуса загрузки модулей
   updateModuleStatus() {
-    const loadedCount = 15;
-    const totalCount = 15;
-    
-    document.getElementById('modules-status').textContent = `${loadedCount}/${totalCount}`;
-    
-    if (loadedCount === totalCount) {
-      document.querySelector('.status-value').textContent = 'Все системы в норме';
-      document.querySelector('.status-value').className = 'status-value status-ok';
-    }
+    // Do not report a module as healthy merely because a fixed counter says 15/15.
+    const status = document.getElementById('modules-status');
+    if (status) status.textContent = 'Не проверено';
+    document.querySelectorAll('.security-status .status-value').forEach(element => {
+      element.textContent = 'Не проверено';
+      element.className = 'status-value status-warning';
+    });
+    const score = document.getElementById('security-score');
+    if (score) score.textContent = 'Н/Д';
   }
 }
 
