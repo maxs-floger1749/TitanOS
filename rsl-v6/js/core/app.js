@@ -141,6 +141,9 @@ class RSLNApp {
       showToast('❌ Неизвестный модуль', 'error');
       return;
     }
+    // A newer navigation request invalidates any older delayed render.
+    const requestId = (this._moduleLoadRequestId || 0) + 1;
+    this._moduleLoadRequestId = requestId;
     try {
       console.log(`📥 Загрузка модуля: ${moduleName}`);
       showToast(`📥 Загрузка модуля: ${moduleName}`, 'info');
@@ -158,6 +161,7 @@ class RSLNApp {
       
       // Для демонстрации имитируем загрузку
       setTimeout(() => {
+        if (requestId !== this._moduleLoadRequestId) return;
         container.innerHTML = `
           <div class="module-content">
             <h2 class="module-title"><i class="fas fa-${this.getModuleIcon(moduleName)}"></i> ${this.getModuleTitle(moduleName)}</h2>
