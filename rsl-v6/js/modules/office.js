@@ -8,6 +8,69 @@
     return { version: 1, document: '', spreadsheet: 'Название,Количество,Примечание\nПример,1,Измените эту строку', notes: '' };
   }
 
+  function parseCSV(input) {
+    if (typeof input !== 'string') throw new TypeError('CSV должен быть текстом.');
+    const rows = [];
+    let row = [];
+    let field = '';
+    let quoted = false;
+    let closedQuote = false;
+    let endedRecord = false;
+
+    for (let i = 0; i < input.length; i += 1) {
+      const char = input[i];
+      if (quoted) {
+        if (char === '"') {
+          if (input[i + 1] === '"') { field += '"'; i += 1; }
+          else { quoted = false; closedQuote = true; }
+        } else field += char;
+        continue;
+      }
+      if (closedQuote && char !== ',' && char !== '\r' && char !== '\n') {
+        throw new Error('Недопустимый символ после закрывающей кавычки CSV.');
+      }
+      if (char === '"' && field === '' && !closedQuote) {
+        quoted = true;
+        endedRecord = false;
+      } else if (char === ',') {
+        row.push(field);
+        field = '';
+        closedQuote = false;
+        endedRecord = false;
+      } else if (char === '\r' || char === '\n') {
+        if (char === '\r' && input[i + 1] === '\n') i += 1;
+        row.push(field);
+        rows.push(row);
+        row = [];
+        field = '';
+        closedQuote = false;
+        endedRecord = true;
+      } else {
+        field += char;
+        endedRecord = false;
+      }
+    }
+    if (quoted) throw new Error('Незакрытая кавычка в CSV.');
+    if (!endedRecord || row.length || field !== '' || closedQuote) {
+      row.push(field);
+      rows.push(row);
+    }
+    return rows;
+  }
+
+  function serializeCSV(rows) {
+    if (!Array.isArray(rows)) throw new TypeError('Табличные данные должны быть массивом строк.');
+    return rows.map(row => {
+      if (!Array.isArray(row)) throw new TypeError('Каждая строка CSV должна быть массивом ячеек.');
+      return row.map(value => {
+        const cell = String(value ?? '');
+        return /[",\r\n]/.test(cell) || /^\s|\s$/.test(cell)
+          ? '"' + cell.replace(/"/g, '""') + '"'
+          : cell;
+      }).join(',');
+    }).join('\r\n');
+  }
+
   function parseWorkspace(value) {
     if (!value || typeof value !== 'object' || Array.isArray(value) || value.version !== 1) {
       throw new Error('Неподдерживаемый формат офисного файла.');
@@ -155,5 +218,5 @@
     }
   }
 
-  root.OfficeUniversal = Object.freeze({ mount, createWorkspace, parseWorkspace, loadWorkspace });
+  root.OfficeUniversal = Object.freeze({ mount, createWorkspace, parseWorkspace, parseCSV, serializeCSV, loadWorkspace });
 })(window);
