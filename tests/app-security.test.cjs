@@ -21,3 +21,7 @@ test('newer module navigation invalidates stale delayed renders', () => {
   assert.match(source, /this\._moduleLoadRequestId = requestId/);
   assert.match(source, /if \(requestId !== this\._moduleLoadRequestId\) return/);
 });
+
+test('stale module load failures cannot replace newer navigation', () => {
+  assert.match(source, /catch \(error\) \{\s*if \(requestId !== this\._moduleLoadRequestId\) return;/);
+});
