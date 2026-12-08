@@ -42,3 +42,10 @@ test('all linked local stylesheets exist and broken PWA/WASM placeholders stay a
   assert.equal(html.includes('apple-touch-icon'), false);
   assert.equal(html.includes('wasm/crypto.wasm'), false);
 });
+
+
+test('dashboard delayed stats update is cancelled after navigation', () => {
+  assert.match(source, /loadDashboard\(requestId\)/);
+  assert.match(source, /if \(requestId !== this\._moduleLoadRequestId\) return;\s*if \(!document\.getElementById\('total-operations'\)\) return;/);
+  assert.match(source, /if \(element\) element\.textContent = String\(value\)/);
+});
