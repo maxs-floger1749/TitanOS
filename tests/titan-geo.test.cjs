@@ -29,7 +29,7 @@ test('rejects invalid collection shapes, non-point geometry, and out-of-range co
 test('requires source and observed timestamp and validates confidence', () => {
   assert.throws(() => parseGeoJSON(collection([point('a', 0, 0, { source: '' })])), /source/);
   assert.throws(() => parseGeoJSON(collection([point('a', 0, 0, { observedAt: 'sometime' })])), /observedAt/);
-  assert.throws(() => parseGeoJSON(collection([point('a', 0, 0, { observedAt: '2026-12-09 10:00:00' })])), /observedAt/);
+  assert.throws(() => parseGeoJSON(collection([point('a', 0, 0, { observedAt: '2026-12-09 10:00:00' })])), /observedAt/);\n  assert.throws(() => parseGeoJSON(collection([point('a', 0, 0, { observedAt: '2026-02-30T10:00:00Z' })])), /observedAt/);
   assert.throws(() => parseGeoJSON(collection([point('a', 0, 0, { confidence: 1.1 })])), /confidence/);
 });
 
@@ -41,5 +41,5 @@ test('rejects duplicate IDs and oversized feature collections', () => {
 
 test('projects geographic coordinates to a bounded equirectangular plot', () => {
   const result = project([{ longitude: -180, latitude: 90 }, { longitude: 180, latitude: -90 }, { longitude: 0, latitude: 0 }]);
-  assert.deepEqual(result, [{ x: 28, y: 28 }, { x: 872, y: 392 }, { x: 450, y: 210 }]);
+  assert.deepEqual(result, [{ x: 28, y: 28 }, { x: 872, y: 392 }, { x: 450, y: 210 }]);\n  assert.throws(() => project([], 0, 420, 28), /Размеры/);\n  assert.throws(() => project([{ longitude: 181, latitude: 0 }]), /координаты/);
 });
