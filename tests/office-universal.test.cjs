@@ -82,3 +82,8 @@ test('standalone TitanOS Office page is local-first and offers print and HTML ex
   assert.match(source, /createDocumentHTML\(editor\.value\)/);
   assert.match(source, /new DOMParser\(\)\.parseFromString\(text, 'text\/html'\)\.body\.textContent/);
 });
+
+test('office print handler is valid JavaScript and uses the browser print dialog', () => {
+  assert.match(source, /if \(action === 'print'\) \{ root\.print\(\); return; \}/);
+  assert.doesNotMatch(source, /return;\\\\n\s+if \(action === 'export'/);
+});
