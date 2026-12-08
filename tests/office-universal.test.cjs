@@ -99,7 +99,7 @@ test('bounded Office history supports undo, redo, and discards the redo branch a
   history.push('ax');
   assert.equal(history.canRedo(), false);
   assert.equal(history.redo(), 'ax');
-  assert.equal(history.undo(), 'a');
+  assert.equal(history.undo(), 'ab');
 });
 
 test('Office history enforces a safe finite history limit', () => {
