@@ -53,8 +53,20 @@
       return JSON.parse(decoder.decode(plaintext));
     } catch (_) { throw new Error('Не удалось открыть хранилище: неверная парольная фраза или повреждённые данные.'); }
   }
+  function validUtcTimestamp(value) {
+    if (typeof value !== 'string') return false;
+    const match = /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(?:\\.(\\d{1,3}))?Z$/.exec(value);
+    if (!match) return false;
+    const [year, month, day, hour, minute, second] = match.slice(1, 7).map(Number);
+    const millis = Number((match[7] || '').padEnd(3, '0') || 0);
+    const date = new Date(0);
+    date.setUTCFullYear(year, month - 1, day);
+    date.setUTCHours(hour, minute, second, millis);
+    return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day &&
+      date.getUTCHours() === hour && date.getUTCMinutes() === minute && date.getUTCSeconds() === second && date.getUTCMilliseconds() === millis;
+  }
   function validateBackup(backup) {
-    if (!backup || typeof backup !== 'object' || Array.isArray(backup) || backup.format !== 'titan-vault-backup' || backup.formatVersion !== 1) throw new Error('Это не поддерживаемая резервная копия Titan Vault.');
+    if (!backup || typeof backup !== 'object' || Array.isArray(backup) || backup.format !== 'titan-vault-backup' || backup.formatVersion !== 1 || !validUtcTimestamp(backup.exportedAt)) throw new Error('Это не поддерживаемая резервная копия Titan Vault.');
     const record = backup.vault;
     const fields = validateRecord(record);
     if (encoder.encode(JSON.stringify(backup)).length > MAX_BACKUP_BYTES + 4096) throw new Error('Файл резервной копии слишком велик.');
