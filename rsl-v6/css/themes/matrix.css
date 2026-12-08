@@ -1,0 +1,13 @@
+:root[data-theme="matrix"] {
+  --quantum-primary: #050b0a;
+  --quantum-secondary: #0b1712;
+  --quantum-tertiary: #10251a;
+  --quantum-accent: #00ff88;
+  --quantum-blue: #00e5ff;
+  --quantum-green: #8cff00;
+  --quantum-purple: #00ff88;
+  --shadow-quantum: 0 0 20px rgba(0, 255, 136, .24);
+  --shadow-neural: 0 0 10px rgba(0, 229, 255, .18);
+  --quantum-border: 1px solid rgba(0, 255, 136, .28);
+  --quantum-border-glow: 1px solid var(--quantum-accent);
+}
