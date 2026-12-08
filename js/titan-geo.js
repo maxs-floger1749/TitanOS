@@ -19,7 +19,7 @@
       const props = feature.properties && typeof feature.properties === 'object' && !Array.isArray(feature.properties) ? feature.properties : {};
       const source = typeof props.source === 'string' ? props.source.trim().slice(0, 160) : '';
       const observedAt = typeof props.observedAt === 'string' ? props.observedAt : '';
-      if (!source || !/^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,3})?(?:Z|[+-]\\d{2}:\\d{2})$/.test(observedAt) || !Number.isFinite(Date.parse(observedAt))) {
+      if (!source || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(observedAt) || !Number.isFinite(Date.parse(observedAt))) {
         throw new TypeError('Объект ' + (index + 1) + ': обязательны properties.source и корректный properties.observedAt.');
       }
       const id = feature.id === undefined ? 'feature-' + index : String(feature.id).slice(0, 120);
