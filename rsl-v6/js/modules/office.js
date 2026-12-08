@@ -10,6 +10,7 @@
 
   function parseCSV(input) {
     if (typeof input !== 'string') throw new TypeError('CSV должен быть текстом.');
+    if (input.length === 0) return [];
     const rows = [];
     let row = [];
     let field = '';
@@ -32,6 +33,8 @@
       if (char === '"' && field === '' && !closedQuote) {
         quoted = true;
         endedRecord = false;
+      } else if (char === '"') {
+        throw new Error('Кавычка внутри неэкранированного поля CSV.');
       } else if (char === ',') {
         row.push(field);
         field = '';
