@@ -25,3 +25,10 @@ test('newer module navigation invalidates stale delayed renders', () => {
 test('stale module load failures cannot replace newer navigation', () => {
   assert.match(source, /catch \(error\) \{\s*if \(requestId !== this\._moduleLoadRequestId\) return;/);
 });
+
+test('unused remote libraries and remote font fetches stay out of the core page', () => {
+  assert.doesNotMatch(html, /<script[^>]+src=["']https?:\\/\\//i);
+  assert.doesNotMatch(html, /fonts\\.googleapis\\.com/i);
+  assert.match(html, /js\\/core\\/crypto\\.js/);
+  assert.match(html, /js\\/core\\/app\\.js/);
+});
