@@ -34,8 +34,8 @@ test('Titan HTML page loads the spectrum module and compiles its inline script',
   const html = fs.readFileSync('titan.html', 'utf8');
   assert.match(html, /<script src="\.\/js\/titan-spectrum\.js"><\/script>/);
   assert.match(html, /window\.TitanSpectrum\.analyze/);
-  const inline = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)]
-    .filter(match => !/\\bsrc\\s*=/.test(match[1]));
+  const scriptBlocks = html.split('<script').slice(1).map(block => block.split('</script>')[0]);
+  const inline = scriptBlocks.filter(block => !/^\\s+src=/.test(block));
   assert.equal(inline.length, 1);
   assert.doesNotThrow(() => new vm.Script(inline[0][1]));
 });
