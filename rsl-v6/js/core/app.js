@@ -135,7 +135,7 @@ class RSLNApp {
   async loadModule(moduleName) {
     const allowedModules = new Set([
       'dashboard', 'crypto', 'stego', 'keys', 'quantum',
-      'network', 'ai', 'visualization'
+      'network', 'ai', 'visualization', 'office'
     ]);
     if (typeof moduleName !== 'string' || !allowedModules.has(moduleName)) {
       showToast('❌ Неизвестный модуль', 'error');
@@ -153,6 +153,13 @@ class RSLNApp {
       // Специальная обработка для дашборда
       if (moduleName === 'dashboard') {
         this.loadDashboard(requestId);
+        return;
+      }
+      if (moduleName === 'office') {
+        const officeScript = window.OfficeUniversal;
+        if (!officeScript || typeof officeScript.mount !== 'function') throw new Error('Офисный модуль недоступен.');
+        container.replaceChildren();
+        officeScript.mount(container);
         return;
       }
       
@@ -215,7 +222,8 @@ class RSLNApp {
       'quantum': 'atom',
       'network': 'network-wired',
       'ai': 'brain',
-      'visualization': 'chart-bar'
+      'visualization': 'chart-bar',
+      'office': 'file-word'
     };
     return icons[moduleName] || 'cog';
   }
@@ -229,7 +237,8 @@ class RSLNApp {
       'quantum': 'Квантовая криптография',
       'network': 'Сетевые функции',
       'ai': 'Искусственный интеллект',
-      'visualization': 'Визуализация данных'
+      'visualization': 'Визуализация данных',
+      'office': 'Office Universal'
     };
     return titles[moduleName] || 'Неизвестный модуль';
   }
@@ -243,7 +252,8 @@ class RSLNApp {
       'quantum': 'Не реализовано: приложение не выполняет QKD и не использует постквантовые алгоритмы.',
       'network': 'Не реализовано: защищённый P2P-канал и сетевой протокол отсутствуют.',
       'ai': 'Не реализовано: AI-анализ угроз и автоматическая оптимизация отсутствуют.',
-      'visualization': 'Не реализовано: интерактивная визуализация криптографических процессов пока отсутствует.'
+      'visualization': 'Не реализовано: интерактивная визуализация криптографических процессов пока отсутствует.',
+      'office': 'Локальный офисный пакет: текстовые документы, CSV-таблицы и заметки с импортом и экспортом файлов.'
     };
     return descriptions[moduleName] || 'Модуль без описания';
   }
