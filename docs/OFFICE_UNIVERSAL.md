@@ -5,7 +5,7 @@ Office Universal is a lightweight, local-first workspace inside TitanOS.
 ## Included in this first version
 
 - **Document** — write and edit plain-text documents.
-- **CSV table** — edit comma-separated table data and import/export `.csv` files.
+- **CSV editor** — edit CSV text and import/export `.csv` files. The parser handles quoted commas, escaped quotes, embedded line breaks, CRLF/LF records, and empty cells; malformed quote placement is reported while editing.
 - **Notes** — keep a separate scratchpad.
 - **Local autosave** — stores the current workspace in this browser's `localStorage`.
 - **Project backup** — export/import a versioned JSON workspace file.
@@ -27,6 +27,6 @@ The surrounding TitanOS page still references a remote Font Awesome stylesheet f
 
 ## Compatibility limits
 
-This initial release is not a full Microsoft Office or LibreOffice replacement. It edits plain text and CSV, not native DOCX/XLSX formatting, macros, formulas, charts, or embedded media. Rich document layout and spreadsheet formulas are planned separately and must be implemented and tested before being advertised as supported.
+This initial release is not a full Microsoft Office or LibreOffice replacement. It edits plain text and CSV text; the CSV editor is not yet a spreadsheet grid and does not provide formulas or charts. It does not support native DOCX/XLSX formatting, macros, or embedded media. Rich document layout and spreadsheet formulas are planned separately and must be implemented and tested before being advertised as supported.
 
 The editor does not provide encryption. Do not treat browser localStorage as secure storage for confidential documents, especially on shared devices.
