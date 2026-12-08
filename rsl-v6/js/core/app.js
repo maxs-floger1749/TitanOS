@@ -215,7 +215,7 @@ class RSLNApp {
   // Получение описания для модуля
   getModuleDescription(moduleName) {
     const descriptions = {
-      'crypto': 'Шифрование и дешифрование данных с использованием квантово-безопасных алгоритмов',
+      'crypto': 'Локальное шифрование AES-256-GCM с выводом ключа из парольной фразы через PBKDF2-SHA-256',
       'stego': 'Скрытие информации в медиафайлах с адаптивным кодированием',
       'keys': 'Генерация, хранение и управление криптографическими ключами',
       'quantum': 'Квантовое распределение ключей и постквантовые алгоритмы',
@@ -237,8 +237,8 @@ class RSLNApp {
           <button class="btn btn-decrypt" onclick="decryptData()">
             <i class="fas fa-unlock"></i> Расшифровать
           </button>
-          <button class="btn btn-generate" onclick="generateKeyPair()">
-            <i class="fas fa-key"></i> Сгенерировать ключи
+          <button class="btn btn-generate" onclick="generatePassword()">
+            <i class="fas fa-key"></i> Создать пароль
           </button>
         `;
       case 'stego':
