@@ -66,3 +66,19 @@ test('CSV helpers reject invalid input shapes', () => {
   assert.throws(() => office.serializeCSV('not rows'));
   assert.throws(() => office.serializeCSV([1]));
 });
+
+test('document HTML export escapes active markup and preserves text safely', () => {
+  const output = office.createDocumentHTML('<script>alert(1)</script> & "hello"');
+  assert.match(output, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(output, /&amp;/);
+  assert.doesNotMatch(output, /<script>/);
+});
+
+test('standalone TitanOS Office page is local-first and offers print and HTML export', () => {
+  const page = fs.readFileSync('office.html', 'utf8');
+  assert.match(page, /rsl-v6\/js\/modules\/office\.js/);
+  assert.doesNotMatch(page, /https?:\/\//);
+  assert.match(source, /data-action="print"/);
+  assert.match(source, /createDocumentHTML\(editor\.value\)/);
+  assert.match(source, /new DOMParser\(\)\.parseFromString\(text, 'text\/html'\)\.body\.textContent/);
+});
