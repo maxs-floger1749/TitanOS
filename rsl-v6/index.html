@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="RSLN v6.0 - Квантово-безопасная криптосистема">
+  <meta name="description" content="RSLN v6.0 — демонстрационный интерфейс криптографических инструментов">
   <meta name="keywords" content="криптография, квантовая безопасность, стеганография, шифрование">
   <meta name="author" content="Russian Secret Line Network">
   
-  <title>RSLN v6.0 | Квантово-безопасная архитектура</title>
+  <title>RSLN v6.0 | Инструменты безопасности</title>
   
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
@@ -42,14 +42,14 @@
     <div class="loader-content">
       <div class="quantum-spinner"></div>
       <h2 class="glitch" data-text="RSLN QUANTUM">RSLN QUANTUM</h2>
-      <p class="loading-status">Инициализация квантовых систем безопасности...</p>
+      <p class="loading-status">Инициализация демонстрационного интерфейса...</p>
       <div class="progress-container">
         <div class="progress-bar" id="loading-progress"></div>
       </div>
       <div class="system-info">
-        <span>Квантовые вычисления: <span id="quantum-status">ОК</span></span>
+        <span>Дополнительные вычисления: <span id="quantum-status">Не подключены</span></span>
         <span>Криптография: <span id="crypto-status">АКТИВНА</span></span>
-        <span>Нейронная сеть: <span id="ai-status">ОБУЧЕНИЕ</span></span>
+        <span>AI-модуль: <span id="ai-status">Не подключён</span></span>
       </div>
     </div>
   </div>
@@ -59,8 +59,8 @@
     <!-- Глобальное наложение для режима паники -->
     <div id="panic-overlay" class="hidden">
       <div class="panic-content">
-        <h1>🚨 КВАНТОВЫЙ СБРОС АКТИВИРОВАН</h1>
-        <p>Все данные будут квантово-стираемы через <span id="panic-countdown">10</span> секунд</p>
+        <h1>🚨 АВАРИЙНЫЙ ЭКРАН</h1>
+        <p>Будет показан экран остановки интерфейса. Файлы и данные автоматически не удаляются. <span id="panic-countdown">10</span></p>
         <div class="progress-container">
           <div class="progress-destroy" id="panic-progress"></div>
         </div>
@@ -73,7 +73,7 @@
       <div class="logo-container">
         <div class="logo-quantum-pulse"></div>
         <h1><span class="neon-purple">R</span><span class="neon-blue">S</span><span class="neon-green">L</span><span class="neon-red">N</span></h1>
-        <span class="version-badge">v6.0 QUANTUM</span>
+        <span class="version-badge">v6.0 DEMO</span>
       </div>
       
       <nav class="main-nav">
@@ -123,11 +123,11 @@
         <span class="hud-value" id="network-status">Офлайн</span>
       </div>
       <div class="hud-item">
-        <span class="hud-label">Квантовые операции</span>
+        <span class="hud-label">Дополнительные операции</span>
         <span class="hud-value" id="quantum-ops">0</span>
       </div>
       <div class="hud-item">
-        <span class="hud-label">AI Точность</span>
+        <span class="hud-label">AI-модуль</span>
         <span class="hud-value" id="ai-accuracy">0%</span>
       </div>
     </div>
@@ -138,7 +138,7 @@
         <!-- Дашборд будет загружен динамически -->
         <div class="dashboard-placeholder">
           <h2>🚀 Добро пожаловать в RSLN v6.0</h2>
-          <p>Квантово-безопасная криптографическая платформа с военным уровнем защиты</p>
+          <p>Демонстрационный интерфейс. Не используйте его для защиты реальных секретов без независимого аудита.</p>
           <div class="quick-access">
             <button class="quick-btn" onclick="loadModule('crypto')">
               <i class="fas fa-key"></i>
@@ -161,23 +161,23 @@
           <div class="system-stats">
             <div class="stat-card">
               <h3>Шифрование</h3>
-              <div class="stat-value">AES-512 + RSA-8192</div>
-              <div class="stat-label">Гибридный алгоритм</div>
+              <div class="stat-value">Не подтверждено</div>
+              <div class="stat-label">Криптографический аудит не выполнен</div>
             </div>
             <div class="stat-card">
               <h3>Стеганография</h3>
-              <div class="stat-value">LSB + DCT + AI</div>
-              <div class="stat-label">Адаптивное скрытие</div>
+              <div class="stat-value">Демонстрация</div>
+              <div class="stat-label">Реализация требует проверки</div>
             </div>
             <div class="stat-card">
               <h3>Квантовая защита</h3>
-              <div class="stat-value">QKD + Post-Quantum</div>
-              <div class="stat-label">CRYSTALS-Kyber</div>
+              <div class="stat-value">Не реализовано</div>
+              <div class="stat-label">Постквантовый обмен ключами не подключён</div>
             </div>
             <div class="stat-card">
               <h3>Нейронная сеть</h3>
-              <div class="stat-value">Quantum AI v3.0</div>
-              <div class="stat-label">Анализ угроз</div>
+              <div class="stat-value">Не подключён</div>
+              <div class="stat-label">AI-анализ угроз недоступен</div>
             </div>
           </div>
         </div>
@@ -191,19 +191,19 @@
         <div class="security-status">
           <div class="status-item">
             <span class="status-label">Целостность системы:</span>
-            <span class="status-value status-ok">Проверена</span>
+            <span class="status-value status-warning">Не проверено</span>
           </div>
           <div class="status-item">
             <span class="status-label">Защита от атак:</span>
-            <span class="status-value status-ok">Активна</span>
+            <span class="status-value status-warning">Не проверено</span>
           </div>
           <div class="status-item">
             <span class="status-label">Шифрование данных:</span>
-            <span class="status-value status-ok">Включено</span>
+            <span class="status-value status-warning">Не подтверждено</span>
           </div>
           <div class="status-item">
             <span class="status-label">Мониторинг:</span>
-            <span class="status-value status-ok">Реальный режим</span>
+            <span class="status-value status-warning">Демонстрационный режим</span>
           </div>
         </div>
       </div>
@@ -212,11 +212,11 @@
         <h3><i class="fas fa-chart-line"></i> Статистика</h3>
         <div class="stats-grid">
           <div class="stat-item">
-            <span class="stat-number" id="modules-status">0/15</span>
+            <span class="stat-number" id="modules-status">Не проверено</span>
             <span class="stat-label">Модули загружены</span>
           </div>
           <div class="stat-item">
-            <span class="stat-number" id="security-score">98%</span>
+            <span class="stat-number" id="security-score">Н/Д</span>
             <span class="stat-label">Уровень безопасности</span>
           </div>
           <div class="stat-item">
@@ -256,7 +256,7 @@
         <div class="quantum-signature">
           <span>RSLN v6.0</span>
           <span class="signature-divider">|</span>
-          <span class="quantum-id" id="system-id">Q-ID:...</span>
+          <span class="quantum-id" id="system-id">ID:...</span>
         </div>
         <div class="copyright">
           Russian Secret Line Network © 2026
