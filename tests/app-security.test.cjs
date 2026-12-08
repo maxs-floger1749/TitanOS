@@ -38,5 +38,7 @@ test('all linked local stylesheets exist and broken PWA/WASM placeholders stay a
   for (const asset of ['css/main.css', 'css/themes/matrix.css', 'css/themes/dark.css', 'css/animations.css', 'css/responsive.css']) {
     assert.equal(fs.existsSync('rsl-v6/' + asset), true, asset + ' should exist');
   }
-  assert.doesNotMatch(html, /manifest\\.json|apple-touch-icon|wasm\\/crypto\\.wasm/);
+  assert.equal(html.includes('manifest.json'), false);
+  assert.equal(html.includes('apple-touch-icon'), false);
+  assert.equal(html.includes('wasm/crypto.wasm'), false);
 });
