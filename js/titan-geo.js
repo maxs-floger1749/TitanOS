@@ -4,7 +4,7 @@
   const MAX_FILE_BYTES = 2 * 1024 * 1024;
   function validTimestamp(value) {
     if (typeof value !== 'string') return false;
-    const match = /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(?:\\.(\\d{1,3}))?(Z|[+-]\\d{2}:\\d{2})$/.exec(value);
+    const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?(Z|[+-]\d{2}:\d{2})$/.exec(value);
     if (!match || !Number.isFinite(Date.parse(value))) return false;
     const parts = match.slice(1, 7).map(Number);
     const millis = Number((match[7] || '').padEnd(3, '0') || 0);
