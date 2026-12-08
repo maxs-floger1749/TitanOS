@@ -152,7 +152,7 @@ class RSLNApp {
       
       // Специальная обработка для дашборда
       if (moduleName === 'dashboard') {
-        this.loadDashboard();
+        this.loadDashboard(requestId);
         return;
       }
       
@@ -271,7 +271,7 @@ class RSLNApp {
   }
 
   // Загрузка дашборда
-  loadDashboard() {
+  loadDashboard(requestId = this._moduleLoadRequestId) {
     const container = document.getElementById('module-container');
     
     container.innerHTML = `
@@ -318,16 +318,24 @@ class RSLNApp {
     
     // Инициализация графиков после загрузки контента
     setTimeout(() => {
+      if (requestId !== this._moduleLoadRequestId) return;
+      if (!document.getElementById('total-operations')) return;
       this.updateDashboardStats();
     }, 100);
   }
   
   // Обновление статистики дашборда
   updateDashboardStats() {
-    document.getElementById('total-operations').textContent = this.stats.operations;
-    document.getElementById('encryption-count').textContent = this.stats.encryptions;
-    document.getElementById('keys-generated').textContent = this.stats.keysGenerated;
-    document.getElementById('ai-analyses').textContent = this.stats.neuralAnalyses;
+    const statsElements = {
+      'total-operations': this.stats.operations,
+      'encryption-count': this.stats.encryptions,
+      'keys-generated': this.stats.keysGenerated,
+      'ai-analyses': this.stats.neuralAnalyses
+    };
+    for (const [id, value] of Object.entries(statsElements)) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = String(value);
+    }
     
     // Обновление статуса в сайдбаре
     const modulesStatus = document.getElementById('modules-status');
