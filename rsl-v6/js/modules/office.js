@@ -171,7 +171,8 @@
       const action = button.dataset.action;
       if (action === 'save') { persist(); return; }
       if (action === 'open') { fileInput.click(); return; }
-      if (action === 'print') { root.print(); return; }\n      if (action === 'export' || action === 'export-all') {
+      if (action === 'print') { root.print(); return; }
+      if (action === 'export' || action === 'export-all') {
         workspace[active] = editor.value;
         if (action === 'export-all') {
           downloadText('office-universal-project.json', JSON.stringify(workspace, null, 2), 'application/json;charset=utf-8');
