@@ -439,6 +439,108 @@
       }
     }
     
+    // Password-based AES-256-GCM encryption. The password is never stored.
+    const RSLN_KDF_ITERATIONS = 310000;
+    const RSLN_MAX_PLAINTEXT_BYTES = 1024 * 1024;
+
+    function bytesToBase64(bytes) {
+      let binary = '';
+      for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+        binary += String.fromCharCode(...bytes.subarray(offset, Math.min(offset + 0x8000, bytes.length)));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToBytes(value) {
+      if (typeof value !== 'string' || value.length > 2 * RSLN_MAX_PLAINTEXT_BYTES) {
+        throw new Error('Некорректный или слишком большой контейнер.');
+      }
+      const binary = atob(value);
+      return Uint8Array.from(binary, char => char.charCodeAt(0));
+    }
+
+    async function deriveEncryptionKey(passphrase, salt) {
+      const material = await crypto.subtle.importKey(
+        'raw', new TextEncoder().encode(passphrase), 'PBKDF2', false, ['deriveKey']
+      );
+      return crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: RSLN_KDF_ITERATIONS, hash: 'SHA-256' },
+        material,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    function writeCryptoOutput(message) {
+      const output = document.getElementById('crypto-output');
+      if (output) output.textContent = message;
+      else showToast(message, 'info');
+    }
+
+    async function encryptData() {
+      try {
+        if (!window.isSecureContext || !crypto.subtle) {
+          throw new Error('Web Crypto требует HTTPS или localhost в современном браузере.');
+        }
+        const plaintext = window.prompt('Текст для шифрования (до 1 МБ):');
+        if (plaintext === null) return;
+        const encoded = new TextEncoder().encode(plaintext);
+        if (encoded.length > RSLN_MAX_PLAINTEXT_BYTES) throw new Error('Текст превышает лимит 1 МБ.');
+        const passphrase = window.prompt('Парольная фраза (не менее 12 символов):');
+        if (passphrase === null) return;
+        if (passphrase.length < 12) throw new Error('Используйте парольную фразу не короче 12 символов.');
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const key = await deriveEncryptionKey(passphrase, salt);
+        const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv, tagLength: 128 }, key, encoded);
+        const envelope = {
+          format: 'RSLN-AES-256-GCM',
+          version: 1,
+          kdf: 'PBKDF2-SHA-256',
+          iterations: RSLN_KDF_ITERATIONS,
+          salt: bytesToBase64(salt),
+          iv: bytesToBase64(iv),
+          ciphertext: bytesToBase64(new Uint8Array(ciphertext))
+        };
+        writeCryptoOutput(JSON.stringify(envelope, null, 2));
+        showToast('Данные зашифрованы AES-256-GCM. Сохраните контейнер и пароль отдельно.', 'success');
+      } catch (error) {
+        showToast('Не удалось зашифровать: ' + error.message, 'error');
+      }
+    }
+
+    async function decryptData() {
+      try {
+        if (!window.isSecureContext || !crypto.subtle) {
+          throw new Error('Web Crypto требует HTTPS или localhost в современном браузере.');
+        }
+        const raw = window.prompt('Вставьте JSON-контейнер RSLN-AES-256-GCM:');
+        if (raw === null) return;
+        if (raw.length > 2 * RSLN_MAX_PLAINTEXT_BYTES) throw new Error('Контейнер превышает допустимый размер.');
+        const envelope = JSON.parse(raw);
+        if (!envelope || envelope.format !== 'RSLN-AES-256-GCM' || envelope.version !== 1 ||
+            envelope.kdf !== 'PBKDF2-SHA-256' || envelope.iterations !== RSLN_KDF_ITERATIONS) {
+          throw new Error('Неподдерживаемый формат контейнера.');
+        }
+        const salt = base64ToBytes(envelope.salt);
+        const iv = base64ToBytes(envelope.iv);
+        const ciphertext = base64ToBytes(envelope.ciphertext);
+        if (salt.length !== 16 || iv.length !== 12 || ciphertext.length < 16 ||
+            ciphertext.length > RSLN_MAX_PLAINTEXT_BYTES + 16) {
+          throw new Error('Повреждённые параметры контейнера.');
+        }
+        const passphrase = window.prompt('Введите парольную фразу:');
+        if (passphrase === null) return;
+        const key = await deriveEncryptionKey(passphrase, salt);
+        const plaintext = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, tagLength: 128 }, key, ciphertext);
+        writeCryptoOutput(new TextDecoder('utf-8', { fatal: true }).decode(plaintext));
+        showToast('Контейнер успешно расшифрован и проверен.', 'success');
+      } catch (error) {
+        showToast('Не удалось расшифровать контейнер: неверный пароль или повреждённые данные.', 'error');
+      }
+    }
+
     // Генерация пароля с криптографической случайностью и без modulo bias.
     async function generatePassword() {
       const length = 24;
