@@ -38,3 +38,30 @@ test('JSON project import does not overwrite the imported active section', () =>
 test('export object URLs are revoked after the browser can start downloading', () => {
   assert.match(source, /root\.setTimeout\(\(\) => URL\.revokeObjectURL\(url\), 1000\)/);
 });
+
+
+test('CSV parser handles quoted commas, escaped quotes, and embedded newlines', () => {
+  assert.deepEqual(JSON.parse(JSON.stringify(office.parseCSV('name,note\\r\\nAlice,"hello, world"\\r\\nBob,"line 1\\nline ""2"""'))), [
+    ['name', 'note'], ['Alice', 'hello, world'], ['Bob', 'line 1\\nline "2"']
+  ]);
+});
+
+test('CSV parser preserves empty cells and rejects malformed quoted fields', () => {
+  assert.deepEqual(JSON.parse(JSON.stringify(office.parseCSV('a,,c\\r\\n,,'))), [['a', '', 'c'], ['', '', '']]);
+  assert.throws(() => office.parseCSV('"unfinished'));
+  assert.throws(() => office.parseCSV('"quoted"x'));
+});
+
+test('CSV serializer quotes special values and round-trips through the parser', () => {
+  const rows = [['plain', 'comma,value', 'say "hi"', 'two\\nlines', ' padded '], ['', 'tail']];
+  const encoded = office.serializeCSV(rows);
+  assert.match(encoded, /"comma,value"/);
+  assert.match(encoded, /"say ""hi"""/);
+  assert.deepEqual(JSON.parse(JSON.stringify(office.parseCSV(encoded))), rows);
+});
+
+test('CSV helpers reject invalid input shapes', () => {
+  assert.throws(() => office.parseCSV(null));
+  assert.throws(() => office.serializeCSV('not rows'));
+  assert.throws(() => office.serializeCSV([1]));
+});
