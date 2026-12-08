@@ -18,5 +18,5 @@ jobs:
         run: |
           node --check rsl-v6/js/core/app.js
           node --check rsl-v6/js/utils.js
-      - name: Run utility tests
-        run: node --test tests/utils.test.cjs
+      - name: Run cryptography and utility tests
+        run: node --test tests/*.test.cjs
