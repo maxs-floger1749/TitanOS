@@ -27,3 +27,14 @@ test('office UI uses local storage and local file import/export without network 
   assert.match(source, /downloadText\('office-universal-project\.json'/);
   assert.doesNotMatch(source, /fetch\(|XMLHttpRequest|https?:\/\//);
 });
+
+test('JSON project import does not overwrite the imported active section', () => {
+  const importBlock = source.slice(source.indexOf("const imported = parseWorkspace"), source.indexOf("} else {", source.indexOf("const imported = parseWorkspace")));
+  assert.match(importBlock, /Object\.assign\(workspace, imported\)/);
+  assert.match(importBlock, /editor\.value = workspace\[active\]/);
+  assert.doesNotMatch(importBlock, /switchTab\(active\)/);
+});
+
+test('export object URLs are revoked after the browser can start downloading', () => {
+  assert.match(source, /root\.setTimeout\(\(\) => URL\.revokeObjectURL\(url\), 1000\)/);
+});
