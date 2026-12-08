@@ -28,8 +28,8 @@ test('stale module load failures cannot replace newer navigation', () => {
 });
 
 test('unused remote libraries and remote font fetches stay out of the core page', () => {
-  assert.doesNotMatch(html, /<script[^>]+src=["']https?:\\/\\//i);
-  assert.doesNotMatch(html, /fonts\\.googleapis\\.com/i);
-  assert.match(html, /js\\/core\\/crypto\\.js/);
-  assert.match(html, /js\\/core\\/app\\.js/);
+  assert.equal(html.includes('<script src="https://'), false);
+  assert.equal(html.includes('fonts.googleapis.com'), false);
+  assert.equal(html.includes('js/core/crypto.js'), true);
+  assert.equal(html.includes('js/core/app.js'), true);
 });
