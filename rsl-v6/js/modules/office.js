@@ -85,6 +85,14 @@
     return { version: 1, document: value.document, spreadsheet: value.spreadsheet, notes: value.notes };
   }
 
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>\"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', "'": '&#39;' })[char]);
+  }
+
+  function createDocumentHTML(text) {
+    return '<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Документ TitanOS</title><style>body{max-width:850px;margin:48px auto;padding:0 28px;font:16px/1.65 Arial,sans-serif;color:#202124}main{white-space:pre-wrap;overflow-wrap:anywhere}@media print{body{margin:0;max-width:none}}</style></head><body><main>' + escapeHTML(text) + '</main></body></html>';
+  }
+
   function downloadText(name, content, type) {
     const blob = new Blob([content], { type: type || 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -118,9 +126,9 @@
       <div class="office-toolbar">
         <button type="button" data-action="save">Сохранить</button>
         <button type="button" data-action="open">Открыть файл</button>
-        <button type="button" data-action="export">Экспортировать раздел</button>
+        <button type="button" data-action="export">Экспортировать раздел</button>\n        <button type="button" data-action="print">Печать / PDF</button>
         <button type="button" data-action="export-all">Экспортировать проект</button>
-        <input type="file" data-file hidden accept=".json,.txt,.csv,text/plain,text/csv,application/json">
+        <input type="file" data-file hidden accept=".json,.txt,.csv,.html,text/plain,text/csv,text/html,application/json">
       </div>
       <label class="office-editor-label" for="office-editor" data-label>Документ</label>
       <textarea id="office-editor" class="office-editor" spellcheck="true" placeholder="Начните вводить текст…"></textarea>
@@ -163,7 +171,7 @@
       const action = button.dataset.action;
       if (action === 'save') { persist(); return; }
       if (action === 'open') { fileInput.click(); return; }
-      if (action === 'export' || action === 'export-all') {
+      if (action === 'print') { root.print(); return; }\n      if (action === 'export' || action === 'export-all') {
         workspace[active] = editor.value;
         if (action === 'export-all') {
           downloadText('office-universal-project.json', JSON.stringify(workspace, null, 2), 'application/json;charset=utf-8');
@@ -230,5 +238,5 @@
     }
   }
 
-  root.OfficeUniversal = Object.freeze({ mount, createWorkspace, parseWorkspace, parseCSV, serializeCSV, loadWorkspace });
+  root.OfficeUniversal = Object.freeze({ mount, createWorkspace, parseWorkspace, parseCSV, serializeCSV, createDocumentHTML, escapeHTML, loadWorkspace });
 })(window);
