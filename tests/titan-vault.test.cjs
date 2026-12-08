@@ -31,6 +31,8 @@ test('validates versioned backup envelopes and preserves only encrypted vault by
   assert.deepEqual(validateVaultData(await open(passphrase, backup.vault)), data);
   assert.equal(JSON.stringify(backup).includes('do-not-export-as-plaintext'), false);
   assert.throws(() => validateBackup({ ...backup, formatVersion: 2 }), /не поддерживаемая/);
+  assert.throws(() => validateBackup({ ...backup, exportedAt: '2026-02-30T10:00:00.000Z' }), /не поддерживаемая/);
+  assert.throws(() => validateBackup({ ...backup, exportedAt: '2026-12-09' }), /не поддерживаемая/);
   assert.throws(() => validateBackup({ ...backup, vault: { ...vault, iv: 'AA==' } }), /размер/);
 });
 
