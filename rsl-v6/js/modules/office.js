@@ -237,6 +237,9 @@
         if (file.name.toLowerCase().endsWith('.json')) {
           const imported = parseWorkspace(JSON.parse(text));
           Object.assign(workspace, imported);
+          histories.document = createHistory(workspace.document);
+          histories.spreadsheet = createHistory(workspace.spreadsheet);
+          histories.notes = createHistory(workspace.notes);
           editor.value = workspace[active];
           label.textContent = active === 'document' ? 'Текстовый документ' : active === 'spreadsheet' ? 'Таблица в формате CSV' : 'Заметки';
           rootEl.querySelectorAll('[data-tab]').forEach(button => button.setAttribute('aria-selected', String(button.dataset.tab === active)));
@@ -246,7 +249,9 @@
             : text;
           editor.value = importedText;
           workspace[active] = importedText;
+          histories[active].push(importedText);
         }
+        refreshHistoryControls();
         persist();
       } catch (error) {
         status.textContent = 'Не удалось открыть файл: ' + String(error.message || 'неверный формат');
