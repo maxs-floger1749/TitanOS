@@ -55,7 +55,7 @@
   }
   function validUtcTimestamp(value) {
     if (typeof value !== 'string') return false;
-    const match = /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(?:\\.(\\d{1,3}))?Z$/.exec(value);
+    const match = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?Z$/.exec(value);
     if (!match) return false;
     const [year, month, day, hour, minute, second] = match.slice(1, 7).map(Number);
     const millis = Number((match[7] || '').padEnd(3, '0') || 0);
