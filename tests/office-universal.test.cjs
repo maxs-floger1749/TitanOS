@@ -46,7 +46,8 @@ test('CSV parser handles quoted commas, escaped quotes, and embedded newlines', 
   ]);
 });
 
-test('CSV parser preserves empty cells and rejects malformed quoted fields', () => {
+test('CSV parser preserves empty cells, empty files, and rejects malformed quoted fields', () => {
+  assert.deepEqual(JSON.parse(JSON.stringify(office.parseCSV(''))), []);
   assert.deepEqual(JSON.parse(JSON.stringify(office.parseCSV('a,,c\r\n,,'))), [['a', '', 'c'], ['', '', '']]);
   assert.throws(() => office.parseCSV('"unfinished'));
   assert.throws(() => office.parseCSV('"quoted"x'));
