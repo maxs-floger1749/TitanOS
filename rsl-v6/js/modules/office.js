@@ -154,14 +154,14 @@
       </div>
       <label class="office-editor-label" for="office-editor" data-label>Документ</label>
       <textarea id="office-editor" class="office-editor" spellcheck="true" placeholder="Начните вводить текст…"></textarea>
-      <footer class="office-foot"><span data-save-status>Изменения сохраняются в этом браузере вручную или автоматически.</span><span>Файлы остаются на вашем устройстве</span></footer>
+      <footer class="office-foot"><span data-save-status>Изменения сохраняются в этом браузере вручную или автоматически.</span><span data-count>0 слов · 0 символов</span><span>Файлы остаются на вашем устройстве</span></footer>
     `;
     container.appendChild(rootEl);
 
     const editor = rootEl.querySelector('#office-editor');
     const label = rootEl.querySelector('[data-label]');
     const status = rootEl.querySelector('[data-save-status]');
-    const fileInput = rootEl.querySelector('[data-file]');
+    const fileInput = rootEl.querySelector('[data-file]');\n    const findPanel = rootEl.querySelector('[data-find]');\n    const findQuery = rootEl.querySelector('[data-find-query]');\n    const replaceValue = rootEl.querySelector('[data-replace-value]');\n    const findStatus = rootEl.querySelector('[data-find-status]');\n    const countStatus = rootEl.querySelector('[data-count]');\n    let lastFindIndex = -1;\n\n    function updateCount() {\n      const text = editor.value.trim();\n      const words = text ? (text.match(/[^\\s]+/g) || []).length : 0;\n      countStatus.textContent = words + ' слов · ' + editor.value.length + ' символов';\n    }
     let active = 'document';
     const histories = { document: createHistory(workspace.document), spreadsheet: createHistory(workspace.spreadsheet), notes: createHistory(workspace.notes) };
 
@@ -209,7 +209,7 @@
       if (action === 'redo') { applyHistory('redo'); return; }
       if (action === 'save') { persist(); return; }
       if (action === 'open') { fileInput.click(); return; }
-      if (action === 'print') { root.print(); return; }
+      if (action === 'print') { root.print(); return; }\n      if (action === 'find') { findPanel.hidden = !findPanel.hidden; findPanel.style.display = findPanel.hidden ? 'none' : 'flex'; if (!findPanel.hidden) findQuery.focus(); return; }\n      if (action === 'find-next') {\n        const query = findQuery.value;\n        if (!query) { findStatus.textContent = 'Введите текст для поиска.'; return; }\n        const start = Math.max(0, lastFindIndex + 1);\n        let index = editor.value.toLocaleLowerCase().indexOf(query.toLocaleLowerCase(), start);\n        if (index < 0 && start > 0) index = editor.value.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());\n        if (index < 0) { findStatus.textContent = 'Совпадений больше нет.'; return; }\n        editor.focus(); editor.setSelectionRange(index, index + query.length); lastFindIndex = index;\n        findStatus.textContent = 'Найдено: позиция ' + (index + 1); return;\n      }\n      if (action === 'replace-all') {\n        const query = findQuery.value; if (!query) { findStatus.textContent = 'Введите текст для поиска.'; return; }\n        const escaped = query.replace(/[.*+?^\\${}()|[\\]\\\\]/g, '\\\\if (action === 'print') { root.print(); return; }');\n        const matches = editor.value.match(new RegExp(escaped, 'gi')) || [];\n        if (!matches.length) { findStatus.textContent = 'Совпадений не найдено.'; return; }\n        editor.value = editor.value.replace(new RegExp(escaped, 'gi'), () => replaceValue.value);\n        workspace[active] = editor.value; histories[active].push(editor.value); persist(); refreshHistoryControls(); updateCount();\n        findStatus.textContent = 'Заменено: ' + matches.length; lastFindIndex = -1; return;\n      }
       if (action === 'export' || action === 'export-all') {
         workspace[active] = editor.value;
         if (action === 'export-all') {
