@@ -161,7 +161,19 @@
     const editor = rootEl.querySelector('#office-editor');
     const label = rootEl.querySelector('[data-label]');
     const status = rootEl.querySelector('[data-save-status]');
-    const fileInput = rootEl.querySelector('[data-file]');\n    const findPanel = rootEl.querySelector('[data-find]');\n    const findQuery = rootEl.querySelector('[data-find-query]');\n    const replaceValue = rootEl.querySelector('[data-replace-value]');\n    const findStatus = rootEl.querySelector('[data-find-status]');\n    const countStatus = rootEl.querySelector('[data-count]');\n    let lastFindIndex = -1;\n\n    function updateCount() {\n      const text = editor.value.trim();\n      const words = text ? (text.match(/[^\\s]+/g) || []).length : 0;\n      countStatus.textContent = words + ' слов · ' + editor.value.length + ' символов';\n    }
+    const fileInput = rootEl.querySelector('[data-file]');
+    const findPanel = rootEl.querySelector('[data-find]');
+    const findQuery = rootEl.querySelector('[data-find-query]');
+    const replaceValue = rootEl.querySelector('[data-replace-value]');
+    const findStatus = rootEl.querySelector('[data-find-status]');
+    const countStatus = rootEl.querySelector('[data-count]');
+    let lastFindIndex = -1;
+
+    function updateCount() {
+      const text = editor.value.trim();
+      const words = text ? (text.match(/[^\s]+/g) || []).length : 0;
+      countStatus.textContent = words + ' слов · ' + editor.value.length + ' символов';
+    }
     let active = 'document';
     const histories = { document: createHistory(workspace.document), spreadsheet: createHistory(workspace.spreadsheet), notes: createHistory(workspace.notes) };
 
