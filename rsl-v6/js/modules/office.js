@@ -209,12 +209,32 @@
       if (action === 'redo') { applyHistory('redo'); return; }
       if (action === 'save') { persist(); return; }
       if (action === 'open') { fileInput.click(); return; }
-      if (action === 'print') { root.print(); return; }\n      if (action === 'find') { findPanel.hidden = !findPanel.hidden; findPanel.style.display = findPanel.hidden ? 'none' : 'flex'; if (!findPanel.hidden) findQuery.focus(); return; }\n      if (action === 'find-next') {\n        const query = findQuery.value;\n        if (!query) { findStatus.textContent = 'Введите текст для поиска.'; return; }\n        const start = Math.max(0, lastFindIndex + 1);\n        let index = editor.value.toLocaleLowerCase().indexOf(query.toLocaleLowerCase(), start);\n        if (index < 0 && start > 0) index = editor.value.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());\n        if (index < 0) { findStatus.textContent = 'Совпадений больше нет.'; return; }\n        editor.focus(); editor.setSelectionRange(index, index + query.length); lastFindIndex = index;\n        findStatus.textContent = 'Найдено: позиция ' + (index + 1); return;\n      }\n      if (action === 'replace-all') {\n        const query = findQuery.value; if (!query) { findStatus.textContent = 'Введите текст для поиска.'; return; }\n        const source = editor.value, lowerSource = source.toLocaleLowerCase(), lowerQuery = query.toLocaleLowerCase();
-        const pieces = []; let cursor = 0, index = lowerSource.indexOf(lowerQuery, cursor), replaced = 0;
-        while (index >= 0) { pieces.push(source.slice(cursor, index), replaceValue.value); cursor = index + query.length; replaced += 1; index = lowerSource.indexOf(lowerQuery, cursor); }
+      if (action === 'print') { root.print(); return; }\n      if (action === 'find') { findPanel.hidden = !findPanel.hidden; findPanel.style.display = findPanel.hidden ? 'none' : 'flex'; if (!findPanel.hidden) findQuery.focus(); return; }\n      if (action === 'find-next') {\n        const query = findQuery.value;\n        if (!query) { findStatus.textContent = 'Введите текст для поиска.'; return; }\n        const start = Math.max(0, lastFindIndex + 1);\n        let index = editor.value.toLocaleLowerCase().indexOf(query.toLocaleLowerCase(), start);\n        if (index < 0 && start > 0) index = editor.value.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());\n        if (index < 0) { findStatus.textContent = 'Совпадений больше нет.'; return; }\n        editor.focus(); editor.setSelectionRange(index, index + query.length); lastFindIndex = index;\n        findStatus.textContent = 'Найдено: позиция ' + (index + 1); return;\n      }\n      if (action === 'replace-all') {
+        const query = findQuery.value;
+        if (!query) { findStatus.textContent = 'Введите текст для поиска.'; return; }
+        const source = editor.value;
+        const lowerSource = source.toLocaleLowerCase();
+        const lowerQuery = query.toLocaleLowerCase();
+        const pieces = [];
+        let cursor = 0, index = lowerSource.indexOf(lowerQuery, 0), replaced = 0;
+        while (index >= 0) {
+          pieces.push(source.slice(cursor, index), replaceValue.value);
+          cursor = index + query.length;
+          replaced += 1;
+          index = lowerSource.indexOf(lowerQuery, cursor);
+        }
         if (!replaced) { findStatus.textContent = 'Совпадений не найдено.'; return; }
         pieces.push(source.slice(cursor));
         editor.value = pieces.join('');
+        workspace[active] = editor.value;
+        histories[active].push(editor.value);
+        persist();
+        refreshHistoryControls();
+        updateCount();
+        findStatus.textContent = 'Заменено: ' + replaced;
+        lastFindIndex = -1;
+        return;
+      }
       if (action === 'export' || action === 'export-all') {
         workspace[active] = editor.value;
         if (action === 'export-all') {
