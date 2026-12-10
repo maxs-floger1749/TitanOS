@@ -221,7 +221,27 @@
       if (action === 'redo') { applyHistory('redo'); return; }
       if (action === 'save') { persist(); return; }
       if (action === 'open') { fileInput.click(); return; }
-      if (action === 'print') { root.print(); return; }\n      if (action === 'find') { findPanel.hidden = !findPanel.hidden; findPanel.style.display = findPanel.hidden ? 'none' : 'flex'; if (!findPanel.hidden) findQuery.focus(); return; }\n      if (action === 'find-next') {\n        const query = findQuery.value;\n        if (!query) { findStatus.textContent = 'Введите текст для поиска.'; return; }\n        const start = Math.max(0, lastFindIndex + 1);\n        let index = editor.value.toLocaleLowerCase().indexOf(query.toLocaleLowerCase(), start);\n        if (index < 0 && start > 0) index = editor.value.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());\n        if (index < 0) { findStatus.textContent = 'Совпадений больше нет.'; return; }\n        editor.focus(); editor.setSelectionRange(index, index + query.length); lastFindIndex = index;\n        findStatus.textContent = 'Найдено: позиция ' + (index + 1); return;\n      }\n      if (action === 'replace-all') {
+      if (action === 'print') { root.print(); return; }
+      if (action === 'find') {
+        findPanel.hidden = !findPanel.hidden;
+        findPanel.style.display = findPanel.hidden ? 'none' : 'flex';
+        if (!findPanel.hidden) findQuery.focus();
+        return;
+      }
+      if (action === 'find-next') {
+        const query = findQuery.value;
+        if (!query) { findStatus.textContent = 'Введите текст для поиска.'; return; }
+        const start = Math.max(0, lastFindIndex + 1);
+        let index = editor.value.toLocaleLowerCase().indexOf(query.toLocaleLowerCase(), start);
+        if (index < 0 && start > 0) index = editor.value.toLocaleLowerCase().indexOf(query.toLocaleLowerCase());
+        if (index < 0) { findStatus.textContent = 'Совпадений больше нет.'; return; }
+        editor.focus();
+        editor.setSelectionRange(index, index + query.length);
+        lastFindIndex = index;
+        findStatus.textContent = 'Найдено: позиция ' + (index + 1);
+        return;
+      }
+      if (action === 'replace-all') {
         const query = findQuery.value;
         if (!query) { findStatus.textContent = 'Введите текст для поиска.'; return; }
         const source = editor.value;
