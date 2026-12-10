@@ -148,9 +148,18 @@
         <button type="button" data-action="redo" disabled>Повторить</button>
         <button type="button" data-action="save">Сохранить</button>
         <button type="button" data-action="open">Открыть файл</button>
-        <button type="button" data-action="export">Экспортировать раздел</button>\n        <button type="button" data-action="print">Печать / PDF</button>
+        <button type="button" data-action="export">Экспортировать раздел</button>
+        <button type="button" data-action="print">Печать / PDF</button>
+        <button type="button" data-action="find">Найти / заменить</button>
         <button type="button" data-action="export-all">Экспортировать проект</button>
         <input type="file" data-file hidden accept=".json,.txt,.csv,.html,text/plain,text/csv,text/html,application/json">
+      </div>
+      <div class="office-find" data-find hidden style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+        <input type="search" data-find-query placeholder="Найти текст" aria-label="Найти текст">
+        <input type="text" data-replace-value placeholder="Заменить на" aria-label="Заменить на">
+        <button type="button" data-action="find-next">Найти далее</button>
+        <button type="button" data-action="replace-all">Заменить всё</button>
+        <span data-find-status role="status"></span>
       </div>
       <label class="office-editor-label" for="office-editor" data-label>Документ</label>
       <textarea id="office-editor" class="office-editor" spellcheck="true" placeholder="Начните вводить текст…"></textarea>
