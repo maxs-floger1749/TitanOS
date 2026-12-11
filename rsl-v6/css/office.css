@@ -2,3 +2,11 @@
 .office-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}.office-head h2{font-size:clamp(1.5rem,4vw,2.2rem);margin:4px 0}.office-head p{margin:6px 0;color:var(--text-secondary,#a5a5b5)}.office-kicker{font-size:.72rem;letter-spacing:.14em;color:#9b7cff!important}.office-local-status{border:1px solid #42b883;color:#72d6a5;padding:7px 11px;border-radius:20px;font-size:.8rem}
 .office-tabs,.office-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 12px}.office-universal button{border:1px solid rgba(150,130,220,.4);border-radius:9px;padding:9px 13px;background:rgba(100,80,170,.13);color:inherit;cursor:pointer}.office-universal button:hover,.office-universal button[aria-selected=true]{background:rgba(130,100,230,.32);border-color:#9b7cff}.office-universal button:focus-visible,.office-editor:focus-visible{outline:2px solid #9b7cff;outline-offset:2px}.office-editor-label{display:block;font-weight:600;margin:18px 0 8px}.office-editor{display:block;width:100%;min-height: min(58vh,620px);resize:vertical;box-sizing:border-box;padding:18px;border:1px solid rgba(150,130,220,.35);border-radius:12px;background:rgba(4,5,12,.55);color:inherit;font:inherit;line-height:1.6}.office-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--text-secondary,#a5a5b5);font-size:.82rem}
 @media(max-width:600px){.office-universal{padding:14px}.office-toolbar button{flex:1 1 42%}.office-editor{min-height:48vh}}
+
+.office-grid{width:100%;overflow:auto;max-height:65vh;border:1px solid rgba(150,130,220,.35);border-radius:12px;background:rgba(4,5,12,.35)}
+.office-grid-table{border-collapse:separate;border-spacing:0;min-width:100%;font:inherit}
+.office-grid-table th,.office-grid-table td{padding:0;border-right:1px solid rgba(150,130,220,.18);border-bottom:1px solid rgba(150,130,220,.18);min-width:150px}
+.office-grid-table th{background:rgba(100,80,170,.22);position:sticky;top:0;z-index:1}
+.office-grid-table input{width:100%;min-width:150px;padding:11px 12px;border:0;background:transparent;color:inherit;font:inherit;outline-offset:-2px}
+.office-grid-table input:focus{outline:2px solid #9b7cff;background:rgba(130,100,230,.12)}
+.office-grid-table tr:last-child td{border-bottom:0}
