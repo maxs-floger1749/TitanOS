@@ -2,22 +2,17 @@
 <html lang="ru" data-theme="matrix">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="RSLN v6.0 - Квантово-безопасная криптосистема">
-  <meta name="keywords" content="криптография, квантовая безопасность, стеганография, шифрование">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="RSLN v6.0 — демонстрационный интерфейс криптографических инструментов">
+  <meta name="keywords" content="криптография, AES-GCM, безопасность, шифрование">
   <meta name="author" content="Russian Secret Line Network">
   
-  <title>RSLN v6.0 | Квантово-безопасная архитектура</title>
+  <title>RSLN v6.0 | Инструменты безопасности</title>
   
-  <!-- PWA -->
-  <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   
-  <!-- Preload критических ресурсов -->
-  <link rel="preload" href="wasm/crypto.wasm" as="fetch" type="application/wasm" crossorigin>
   <link rel="preload" href="js/core/app.js" as="script">
   <link rel="preload" href="css/main.css" as="style">
   
@@ -25,31 +20,30 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/themes/matrix.css" id="theme-stylesheet">
   <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/responsive.css">\n  <link rel="stylesheet" href="css/office.css">
   
   <!-- Шрифты -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
   
   <!-- Иконки -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
   <!-- Иконка приложения -->
-  <link rel="icon" href="image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23b62eff%22>RSLN</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22 fill=%22%23b62eff%22%3ER%3C/text%3E%3C/svg%3E">
 </head>
 <body>
   <!-- Загрузочный экран -->
   <div id="loader" class="loader-screen">
     <div class="loader-content">
       <div class="quantum-spinner"></div>
-      <h2 class="glitch" data-text="RSLN QUANTUM">RSLN QUANTUM</h2>
-      <p class="loading-status">Инициализация квантовых систем безопасности...</p>
+      <h2 class="glitch" data-text="RSLN SECURITY TOOLS">RSLN QUANTUM</h2>
+      <p class="loading-status">Инициализация демонстрационного интерфейса...</p>
       <div class="progress-container">
         <div class="progress-bar" id="loading-progress"></div>
       </div>
       <div class="system-info">
-        <span>Квантовые вычисления: <span id="quantum-status">ОК</span></span>
-        <span>Криптография: <span id="crypto-status">АКТИВНА</span></span>
-        <span>Нейронная сеть: <span id="ai-status">ОБУЧЕНИЕ</span></span>
+        <span>Дополнительные вычисления: <span id="quantum-status">Не подключены</span></span>
+        <span>Криптография: <span id="crypto-status">Проверяется</span></span>
+        <span>AI-модуль: <span id="ai-status">Не подключён</span></span>
       </div>
     </div>
   </div>
@@ -59,8 +53,8 @@
     <!-- Глобальное наложение для режима паники -->
     <div id="panic-overlay" class="hidden">
       <div class="panic-content">
-        <h1>🚨 КВАНТОВЫЙ СБРОС АКТИВИРОВАН</h1>
-        <p>Все данные будут квантово-стираемы через <span id="panic-countdown">10</span> секунд</p>
+        <h1>🚨 АВАРИЙНЫЙ ЭКРАН</h1>
+        <p>Будет показан экран остановки интерфейса. Файлы и данные автоматически не удаляются. <span id="panic-countdown">10</span></p>
         <div class="progress-container">
           <div class="progress-destroy" id="panic-progress"></div>
         </div>
@@ -73,7 +67,7 @@
       <div class="logo-container">
         <div class="logo-quantum-pulse"></div>
         <h1><span class="neon-purple">R</span><span class="neon-blue">S</span><span class="neon-green">L</span><span class="neon-red">N</span></h1>
-        <span class="version-badge">v6.0 QUANTUM</span>
+        <span class="version-badge">v6.0 DEMO</span>
       </div>
       
       <nav class="main-nav">
@@ -84,7 +78,7 @@
           <li data-module="keys"><i class="fas fa-fingerprint"></i> Ключи</li>
           <li data-module="quantum"><i class="fas fa-atom"></i> Квантовые</li>
           <li data-module="network"><i class="fas fa-network-wired"></i> Сеть</li>
-          <li data-module="ai"><i class="fas fa-brain"></i> AI Анализ</li>
+          <li data-module="ai"><i class="fas fa-brain"></i> AI Анализ</li>\n          <li data-module="office"><i class="fas fa-file-word"></i> Офис</li>
         </ul>
       </nav>
       
@@ -123,11 +117,11 @@
         <span class="hud-value" id="network-status">Офлайн</span>
       </div>
       <div class="hud-item">
-        <span class="hud-label">Квантовые операции</span>
+        <span class="hud-label">Дополнительные операции</span>
         <span class="hud-value" id="quantum-ops">0</span>
       </div>
       <div class="hud-item">
-        <span class="hud-label">AI Точность</span>
+        <span class="hud-label">AI-модуль</span>
         <span class="hud-value" id="ai-accuracy">0%</span>
       </div>
     </div>
@@ -138,7 +132,7 @@
         <!-- Дашборд будет загружен динамически -->
         <div class="dashboard-placeholder">
           <h2>🚀 Добро пожаловать в RSLN v6.0</h2>
-          <p>Квантово-безопасная криптографическая платформа с военным уровнем защиты</p>
+          <p>Демонстрационный интерфейс. Не используйте его для защиты реальных секретов без независимого аудита.</p>
           <div class="quick-access">
             <button class="quick-btn" onclick="loadModule('crypto')">
               <i class="fas fa-key"></i>
@@ -161,23 +155,23 @@
           <div class="system-stats">
             <div class="stat-card">
               <h3>Шифрование</h3>
-              <div class="stat-value">AES-512 + RSA-8192</div>
-              <div class="stat-label">Гибридный алгоритм</div>
+              <div class="stat-value">Не подтверждено</div>
+              <div class="stat-label">Криптографический аудит не выполнен</div>
             </div>
             <div class="stat-card">
               <h3>Стеганография</h3>
-              <div class="stat-value">LSB + DCT + AI</div>
-              <div class="stat-label">Адаптивное скрытие</div>
+              <div class="stat-value">Демонстрация</div>
+              <div class="stat-label">Реализация требует проверки</div>
             </div>
             <div class="stat-card">
               <h3>Квантовая защита</h3>
-              <div class="stat-value">QKD + Post-Quantum</div>
-              <div class="stat-label">CRYSTALS-Kyber</div>
+              <div class="stat-value">Не реализовано</div>
+              <div class="stat-label">Постквантовый обмен ключами не подключён</div>
             </div>
             <div class="stat-card">
               <h3>Нейронная сеть</h3>
-              <div class="stat-value">Quantum AI v3.0</div>
-              <div class="stat-label">Анализ угроз</div>
+              <div class="stat-value">Не подключён</div>
+              <div class="stat-label">AI-анализ угроз недоступен</div>
             </div>
           </div>
         </div>
@@ -191,19 +185,19 @@
         <div class="security-status">
           <div class="status-item">
             <span class="status-label">Целостность системы:</span>
-            <span class="status-value status-ok">Проверена</span>
+            <span class="status-value status-warning">Не проверено</span>
           </div>
           <div class="status-item">
             <span class="status-label">Защита от атак:</span>
-            <span class="status-value status-ok">Активна</span>
+            <span class="status-value status-warning">Не проверено</span>
           </div>
           <div class="status-item">
             <span class="status-label">Шифрование данных:</span>
-            <span class="status-value status-ok">Включено</span>
+            <span class="status-value status-warning">Не подтверждено</span>
           </div>
           <div class="status-item">
             <span class="status-label">Мониторинг:</span>
-            <span class="status-value status-ok">Реальный режим</span>
+            <span class="status-value status-warning">Демонстрационный режим</span>
           </div>
         </div>
       </div>
@@ -212,11 +206,11 @@
         <h3><i class="fas fa-chart-line"></i> Статистика</h3>
         <div class="stats-grid">
           <div class="stat-item">
-            <span class="stat-number" id="modules-status">0/15</span>
+            <span class="stat-number" id="modules-status">Не проверено</span>
             <span class="stat-label">Модули загружены</span>
           </div>
           <div class="stat-item">
-            <span class="stat-number" id="security-score">98%</span>
+            <span class="stat-number" id="security-score">Н/Д</span>
             <span class="stat-label">Уровень безопасности</span>
           </div>
           <div class="stat-item">
@@ -256,7 +250,7 @@
         <div class="quantum-signature">
           <span>RSLN v6.0</span>
           <span class="signature-divider">|</span>
-          <span class="quantum-id" id="system-id">Q-ID:...</span>
+          <span class="quantum-id" id="system-id">ID:...</span>
         </div>
         <div class="copyright">
           Russian Secret Line Network © 2026
@@ -285,18 +279,11 @@
     </footer>
   </div>
 
-  <!-- Внешние библиотеки -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.12.0/dist/tf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://unpkg.com/@webassemblyjs/wasm-parser@1.11.1/dist/umd/index.js"></script>
+  <!-- Core scripts are local; optional icon styling may still use the CDN stylesheet above. -->
 
   <!-- Вспомогательные функции -->
-  <script src="js/utils.js"></script>
+  <script src="js/core/crypto.js"></script>
+  <script src="js/utils.js"></script>\n  <script src="js/modules/office.js"></script>
 
   <!-- Основное приложение -->
   <script src="js/core/app.js"></script>
@@ -310,18 +297,14 @@
       const loadingStatus = document.querySelector('.loading-status');
       
       const loadingSteps = [
-        "Инициализация квантовых процессоров...",
-        "Загрузка криптографических модулей...",
-        "Активация нейронной сети...",
-        "Проверка системной безопасности...",
-        "Запуск квантового генератора случайных чисел...",
-        "Инициализация постквантовых алгоритмов...",
-        "Активация режима квантовой устойчивости...",
-        "Финальная проверка систем безопасности..."
+        "Подготовка интерфейса...",
+        "Проверка доступности браузерных API...",
+        "Загрузка интерфейсных модулей...",
+        "Завершение запуска..."
       ];
       
       const interval = setInterval(() => {
-        progress += Math.floor(Math.random() * 10) + 5;
+        progress += 10;
         if (progress >= 100) {
           progress = 100;
           clearInterval(interval);
@@ -338,12 +321,12 @@
         }
         
         progressBar.style.width = `${progress}%`;
-        loadingStatus.textContent = loadingSteps[Math.floor(progress / 15)] || "Финальная инициализация систем...";
+        loadingStatus.textContent = loadingSteps[Math.min(loadingSteps.length - 1, Math.floor(progress / 30))] || "Финальная инициализация систем...";
       }, 200);
       
       // Обработчик режима паники
       document.getElementById('panic-btn').addEventListener('click', function() {
-        if (confirm('🚨 АКТИВИРОВАТЬ КВАНТОВЫЙ СБРОС?\nВсе данные будут квантово-стираемы.')) {
+        if (confirm('Показать аварийный экран и остановить интерфейс? Файлы и данные автоматически не удаляются.')) {
           activateQuantumPanic();
         }
       });
@@ -443,35 +426,180 @@
       }
     }
     
-    // Генерация надежного пароля
-    function generatePassword() {
-      const length = 24;
-      const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]:;?><,./-=';
-      let password = '';
-      
-      for (let i = 0; i < length; i++) {
-        const randomIndex = Math.floor(Math.random() * charset.length);
-        password += charset.charAt(randomIndex);
-      }
-      
-      navigator.clipboard.writeText(password).then(() => {
-        showToast('✅ Надежный пароль скопирован в буфер обмена', 'success');
+    function requestPassphrase(title) {
+      return new Promise(resolve => {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'crypto-passphrase-dialog';
+        dialog.style.cssText = 'max-width:min(420px,calc(100vw - 32px));width:calc(100% - 32px);border:1px solid #6b7280;border-radius:12px;padding:22px;background:#111827;color:#f9fafb;box-shadow:0 20px 60px #0008;';
+        const form = document.createElement('form');
+        form.method = 'dialog';
+        const heading = document.createElement('h2');
+        heading.textContent = title;
+        heading.style.cssText = 'font-size:1.15rem;font-weight:700;margin:0 0 14px;';
+        const input = document.createElement('input');
+        input.type = 'password';
+        input.required = true;
+        input.minLength = 12;
+        input.maxLength = 1024;
+        input.autocomplete = 'current-password';
+        input.placeholder = 'Не менее 12 символов';
+        input.setAttribute('aria-label', 'Парольная фраза');
+        input.style.cssText = 'box-sizing:border-box;width:100%;padding:12px;border-radius:8px;background:#030712;color:white;border:1px solid #6b7280;';
+        const error = document.createElement('p');
+        error.setAttribute('role', 'alert');
+        error.style.cssText = 'color:#fca5a5;min-height:1.2em;font-size:.85rem;';
+        const actions = document.createElement('div');
+        actions.style.cssText = 'display:flex;justify-content:flex-end;gap:8px;margin-top:12px;';
+        const cancel = document.createElement('button');
+        cancel.type = 'button';
+        cancel.textContent = 'Отмена';
+        const submit = document.createElement('button');
+        submit.type = 'submit';
+        submit.textContent = 'Продолжить';
+        for (const button of [cancel, submit]) {
+          button.style.cssText = 'padding:9px 14px;border-radius:8px;border:1px solid #6b7280;background:#1f2937;color:white;cursor:pointer;';
+        }
+        actions.append(cancel, submit);
+        form.append(heading, input, error, actions);
+        dialog.appendChild(form);
+        let settled = false;
+        const finish = value => {
+          if (settled) return;
+          settled = true;
+          if (dialog.open) dialog.close();
+          dialog.remove();
+          resolve(value);
+        };
+        cancel.addEventListener('click', () => finish(null));
+        form.addEventListener('submit', event => {
+          event.preventDefault();
+          if (input.value.length < 12) {
+            error.textContent = 'Парольная фраза должна содержать не менее 12 символов.';
+            input.focus();
+            return;
+          }
+          finish(input.value);
+          input.value = '';
+        });
+        dialog.addEventListener('close', () => finish(null));
+        document.body.appendChild(dialog);
+        if (typeof dialog.showModal !== 'function') {
+          dialog.remove();
+          resolve(null);
+          showToast('Этот браузер не поддерживает защищённый диалог.', 'error');
+          return;
+        }
+        dialog.showModal();
+        input.focus();
       });
     }
-    
-    // Показать информацию о системе
-    function showAbout() {
-      alert(`RSLN v6.0\n\nКвантово-безопасная криптографическая система\nВоенный уровень защиты\n\nRussian Secret Line Network © 2026`);
+
+    async function encryptData() {
+      try {
+        if (!window.RSLNCrypto) throw new Error('Криптографический модуль не загружен.');
+        const plaintext = window.prompt('Текст для шифрования (до 1 МБ):');
+        if (plaintext === null) return;
+        const passphrase = await requestPassphrase('Введите парольную фразу для шифрования');
+        if (passphrase === null) return;
+        const envelope = await window.RSLNCrypto.encrypt(plaintext, passphrase);
+        const serialized = JSON.stringify(envelope, null, 2);
+        const output = document.getElementById('crypto-output');
+        if (output) output.textContent = serialized;
+        else window.prompt('Скопируйте контейнер:', serialized);
+        showToast('Данные зашифрованы AES-256-GCM. Сохраните контейнер и пароль отдельно.', 'success');
+      } catch (error) {
+        showToast('Не удалось зашифровать: ' + error.message, 'error');
+      }
     }
-    
-    // Универсальная функция для показа уведомлений
+
+    async function decryptData() {
+      try {
+        if (!window.RSLNCrypto) throw new Error('Криптографический модуль не загружен.');
+        const raw = window.prompt('Вставьте JSON-контейнер RSLN-AES-256-GCM:');
+        if (raw === null) return;
+        if (raw.length > 2 * 1024 * 1024) throw new Error('Контейнер превышает допустимый размер.');
+        const envelope = JSON.parse(raw);
+        const passphrase = await requestPassphrase('Введите парольную фразу для расшифровки');
+        if (passphrase === null) return;
+        const plaintext = await window.RSLNCrypto.decrypt(envelope, passphrase);
+        const output = document.getElementById('crypto-output');
+        if (output) output.textContent = plaintext;
+        else window.prompt('Расшифрованный текст:', plaintext);
+        showToast('Контейнер успешно расшифрован и проверен.', 'success');
+      } catch (error) {
+        showToast('Не удалось расшифровать контейнер: неверный пароль или повреждённые данные.', 'error');
+      }
+    }
+
+    // Генерация пароля с криптографической случайностью и без modulo bias.
+    async function generatePassword() {
+      const length = 24;
+      const charset = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*()_+~`|}{[]:;?><,./-=';
+      if (!window.crypto || !window.crypto.getRandomValues) {
+        showToast('Криптографический генератор браузера недоступен.', 'error');
+        return;
+      }
+      const cutoff = Math.floor(256 / charset.length) * charset.length;
+      let password = '';
+      while (password.length < length) {
+        const bytes = new Uint8Array(64);
+        window.crypto.getRandomValues(bytes);
+        for (const byte of bytes) {
+          if (byte < cutoff) password += charset[byte % charset.length];
+          if (password.length === length) break;
+        }
+      }
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Буфер обмена недоступен');
+        await navigator.clipboard.writeText(password);
+        showToast('Криптографически случайный пароль скопирован.', 'success');
+      } catch (error) {
+        window.prompt('Скопируйте сгенерированный пароль:', password);
+      }
+    }
+
+    async function hashText() {
+      const value = window.prompt('Введите текст для вычисления SHA-256:');
+      if (value === null) return;
+      if (!window.crypto || !window.crypto.subtle) {
+        showToast('Web Crypto недоступен. Откройте страницу через HTTPS или localhost.', 'error');
+        return;
+      }
+      const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+      const hash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+      try {
+        await navigator.clipboard.writeText(hash);
+        showToast('SHA-256 вычислен и скопирован: ' + hash, 'success');
+      } catch (error) {
+        window.prompt('SHA-256:', hash);
+      }
+    }
+
+    function checkSecurity() {
+      const secure = window.isSecureContext === true;
+      const cryptoAvailable = !!(window.crypto && window.crypto.getRandomValues && window.crypto.subtle);
+      const message = 'Web Crypto: ' + (cryptoAvailable ? 'доступен' : 'недоступен') + '. Secure Context: ' + (secure ? 'да' : 'нет') + '. Это проверка API браузера, не аудит приложения.';
+      showToast(message, cryptoAvailable && secure ? 'success' : 'warning');
+    }
+
+    function visualizeEncryption() {
+      showToast('Визуализация пока демонстрационная: реальный процесс шифрования здесь не выполняется.', 'warning');
+    }
+
+    // Показать достоверную информацию о системе
+    function showAbout() {
+      alert('RSLN v6.0 DEMO\n\nДемонстрационный интерфейс браузерных инструментов.\nНе является сертифицированной или аудированной криптографической системой.\n\nRussian Secret Line Network © 2026');
+    }
+
+    // Уведомления: пользовательский текст добавляется как textContent, не HTML.
     function showToast(message, type = 'info') {
       const toast = document.createElement('div');
       toast.className = `toast ${type}`;
-      toast.innerHTML = `
-        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'times-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
-        <span>${message}</span>
-      `;
+      const icon = document.createElement('i');
+      icon.className = 'fas fa-' + (type === 'success' ? 'check-circle' : type === 'error' ? 'times-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle');
+      const text = document.createElement('span');
+      text.textContent = String(message);
+      toast.append(icon, text);
       
       document.body.appendChild(toast);
       

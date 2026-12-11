@@ -29,11 +29,18 @@ class UtilsModule {
   }
   
   generateUUID() {
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-      const r = Math.random() * 16 | 0;
-      const v = c === 'x' ? r : (r & 0x3 | 0x8);
-      return v.toString(16);
-    });
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+      return window.crypto.randomUUID();
+    }
+    if (!window.crypto || !window.crypto.getRandomValues) {
+      throw new Error('Криптографический генератор случайных чисел недоступен.');
+    }
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    const hex = Array.from(bytes, value => value.toString(16).padStart(2, '0'));
+    return [hex.slice(0, 4).join(''), hex.slice(4, 6).join(''), hex.slice(6, 8).join(''), hex.slice(8, 10).join(''), hex.slice(10).join('')].join('-');
   }
   
   // === РАБОТА С ФАЙЛАМИ ===
@@ -171,21 +178,38 @@ class UtilsModule {
   // === ГЕНЕРАЦИЯ ===
   generateRandomString(length = 32) {
     const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-    let result = '';
-    const array = new Uint8Array(length);
-    window.crypto.getRandomValues(array);
-    
-    for (let i = 0; i < length; i++) {
-      result += chars[array[i] % chars.length];
+    if (!Number.isSafeInteger(length) || length < 0 || length > 65536) {
+      throw new RangeError('Длина строки должна быть от 0 до 65536.');
     }
-    
+    if (!window.crypto || !window.crypto.getRandomValues) {
+      throw new Error('Криптографический генератор случайных чисел недоступен.');
+    }
+    const cutoff = Math.floor(256 / chars.length) * chars.length;
+    let result = '';
+    while (result.length < length) {
+      const bytes = new Uint8Array(Math.min(65536, Math.max(32, (length - result.length) * 2)));
+      window.crypto.getRandomValues(bytes);
+      for (const byte of bytes) {
+        if (byte < cutoff) result += chars[byte % chars.length];
+        if (result.length === length) break;
+      }
+    }
     return result;
   }
   
   generateRandomNumber(min, max) {
-    const array = new Uint32Array(1);
-    window.crypto.getRandomValues(array);
-    return min + (array[0] % (max - min + 1));
+    if (!Number.isSafeInteger(min) || !Number.isSafeInteger(max) || max < min) {
+      throw new RangeError('Ожидаются целые границы диапазона min <= max.');
+    }
+    const range = max - min + 1;
+    if (range > 0x100000000) throw new RangeError('Диапазон слишком велик.');
+    if (!window.crypto || !window.crypto.getRandomValues) {
+      throw new Error('Криптографический генератор случайных чисел недоступен.');
+    }
+    const limit = Math.floor(0x100000000 / range) * range;
+    const sample = new Uint32Array(1);
+    do { window.crypto.getRandomValues(sample); } while (sample[0] >= limit);
+    return min + (sample[0] % range);
   }
   
   // === АНИМАЦИИ ===
@@ -242,7 +266,7 @@ class UtilsModule {
   
   // === УТИЛИТЫ ДЛЯ ОТЛАДКИ ===
   debugLog(...args) {
-    if (process.env.NODE_ENV !== 'production') {
+    if (window.__RSLN_DEBUG__ === true) {
       console.log('[DEBUG]', ...args);
     }
   }

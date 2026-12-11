@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TitanOS Office — локальная офисная программа для документов, CSV и заметок.">
+  <meta name="theme-color" content="#111827">
+  <title>TitanOS Office</title>
+  <link rel="stylesheet" href="rsl-v6/css/office.css">
+  <style>
+    :root{color-scheme:dark;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:#101522;color:#edf0f7}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#26365a 0,transparent 42%),#101522}
+    .office-shell{max-width:1180px;margin:0 auto;padding:32px 22px 60px}
+    .brand{display:flex;align-items:center;gap:12px;margin:0 0 24px}
+    .brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#7664db;font-weight:800;font-size:1.2rem}
+    .brand-name{font-weight:750;letter-spacing:.02em}.brand-sub{display:block;color:#aab4ca;font-size:.8rem;font-weight:400;margin-top:3px}
+    #office-app{width:100%}
+    .office-universal{background:rgba(22,29,45,.96);border-color:#34415d;color:#edf0f7}
+    .office-head h2{color:#fff}.office-editor{background:#0d1422;border-color:#394762;color:#f5f7fb}
+    .office-universal button{background:#202b42;border-color:#465574;color:#f2f4fa}
+    .office-universal button[aria-selected=true]{background:#4b408c;border-color:#9c8bff}
+    .office-foot{color:#aab4ca}
+    .notice{max-width:1100px;margin:14px auto 0;color:#aab4ca;font-size:.84rem;line-height:1.5}
+    @media print{body{background:#fff;color:#111}.brand,.office-head,.office-tabs,.office-toolbar,.office-foot,.office-local-status,.notice{display:none!important}.office-shell{max-width:none;padding:0}.office-universal{border:0;box-shadow:none;padding:0;background:#fff;color:#111}.office-editor{border:0;background:#fff;color:#111;min-height:0;resize:none;padding:0;overflow:visible}}
+  </style>
+</head>
+<body>
+  <main class="office-shell">
+    <header class="brand"><div class="brand-mark" aria-hidden="true">T</div><div><span class="brand-name">TitanOS Office</span><span class="brand-sub">Документы и рабочие файлы — без установки офисного пакета</span></div></header>
+    <div id="office-app" aria-live="polite"></div>
+    <p class="notice">Локальный прототип: данные сохраняются в хранилище текущего браузера. Для резервной копии используйте экспорт проекта. DOCX/XLSX, формулы и полноценное форматирование пока не поддерживаются. Табличный раздел позволяет редактировать ячейки и добавлять строки и столбцы.</p>
+  </main>
+  <script src="rsl-v6/js/modules/office.js"></script>
+  <script>
+    (function () {
+      var target = document.getElementById('office-app');
+      try { window.OfficeUniversal.mount(target); }
+      catch (error) {
+        target.textContent = 'Не удалось запустить TitanOS Office: ' + String(error.message || error);
+      }
+    })();
+  </script>
+</body>
+</html>

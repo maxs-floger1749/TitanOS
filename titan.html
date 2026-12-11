@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Titan — аналитическая платформа</title><style>
+:root{font:15px system-ui;color:#e8edf5;background:#0a1019;--p:#111c2a;--l:#29394d;--m:#91a2b8;--a:#65d5c2}*{box-sizing:border-box}body{margin:0}header{padding:20px 28px;border-bottom:1px solid var(--l);letter-spacing:.18em;font-weight:800}.shell{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 65px)}nav{padding:16px;border-right:1px solid var(--l)}nav button{display:block;width:100%;text-align:left;padding:12px;margin:3px 0;background:transparent;color:#c5d0df;border:1px solid transparent;border-radius:8px;cursor:pointer}nav button.active,nav button:hover{background:#172638;border-color:#2b455b}main{padding:26px;max-width:1450px;width:100%;margin:auto}.eyebrow{color:var(--a);font-size:11px;letter-spacing:.16em;text-transform:uppercase}h1{font-size:28px;margin:8px 0}p{color:var(--m);line-height:1.55}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:var(--p);border:1px solid var(--l);border-radius:12px;padding:18px}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}.metric{font-size:27px;font-weight:700;margin:8px 0}.muted{color:var(--m);font-size:12px}.map{height:300px;position:relative;overflow:hidden;border:1px solid #2a4357;border-radius:9px;background:radial-gradient(ellipse at 48% 52%,#1d3b46,#142637 48%,#101b29 80%)}.pin{position:absolute;width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 5px #ffffff18}.a{left:28%;top:34%;background:#63d5c2}.b{left:61%;top:55%;background:#e8b65c}.c{left:78%;top:28%;background:#9e8cff}.mapnote{position:absolute;bottom:12px;left:12px;background:#0b1520dd;padding:8px;border-radius:6px;font-size:11px}.row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--l);font-size:13px}.pill{font-size:11px;color:#b7d9d4;background:#173b3b;padding:4px 8px;border-radius:20px}.notice{border-left:3px solid #d5a74d;padding:10px 13px;background:#302819;color:#e6d3a9;font-size:12px;margin:16px 0}section[hidden]{display:none}.bars{height:130px;display:flex;align-items:end;gap:7px}.bars i{flex:1;background:linear-gradient(#65d5c2,#327f83);border-radius:4px 4px 0 0}.action{background:#183c3d;color:#d9fffa;border:1px solid #326c69;border-radius:8px;padding:9px 12px;cursor:pointer}@media(max-width:850px){.shell{grid-template-columns:1fr}nav{display:flex;overflow:auto;border:0;border-bottom:1px solid var(--l);padding:8px}nav button{white-space:nowrap;width:auto}.s3,.s4,.s5,.s7,.s8{grid-column:span 12}main{padding:15px}}
+</style></head><body><header>TITAN <span style="color:#65d5c2">/</span> ANALYTICS <small style="float:right;color:#91a2b8;font-size:11px;letter-spacing:0">HTML-прототип</small></header><div class="shell"><nav aria-label="Разделы Titan"><button class="active" data-view="overview">Обзор</button><button data-view="map">Карта объектов</button><button data-view="countries">Страны и источники</button><button data-view="spectrum">Спектральный анализ</button><button data-view="stego">Стеганография</button><button data-view="keys">Ключи</button><button data-view="security">Аудит сайтов</button><button data-view="graph">Граф знаний</button><button data-view="reports">Отчёты</button></nav><main>
+<section id="overview"><div class="eyebrow">Рабочая среда / аналитика</div><h1>Центр анализа Titan</h1><p>Единая рабочая область для аналитических данных, геопространственных слоёв, измерений и результатов исследований.</p><div class="notice">Демонстрационный режим: карта, показатели и события — синтетические примеры. Источники и реальные модули не подключены.</div><div class="grid"><div class="card s3"><div class="muted">Источники</div><div class="metric">08</div><div class="muted">пример конфигурации</div></div><div class="card s3"><div class="muted">Наборы данных</div><div class="metric">24</div><div class="muted">демо-записи</div></div><div class="card s3"><div class="muted">Задачи анализа</div><div class="metric">03</div><div class="muted">локальная очередь</div></div><div class="card s3"><div class="muted">Отчёты</div><div class="metric">06</div><div class="muted">пример структуры</div></div><div class="card s8"><b>Геопространственная панель</b><div class="map"><i class="pin a"></i><i class="pin b"></i><i class="pin c"></i><div class="mapnote">Условные метки · не реальные объекты или координаты</div></div></div><div class="card s4"><b>Последние события</b><div class="row"><span>Импорт CSV</span><span class="muted">10:42</span></div><div class="row"><span>Проверка целостности</span><span class="muted">10:18</span></div><div class="row"><span>Обновление графа</span><span class="muted">09:56</span></div></div><div class="card s7"><b>Спектральный профиль</b><div class="bars"><i style="height:25%"></i><i style="height:38%"></i><i style="height:31%"></i><i style="height:56%"></i><i style="height:43%"></i><i style="height:82%"></i><i style="height:49%"></i><i style="height:68%"></i><i style="height:35%"></i><i style="height:58%"></i><i style="height:28%"></i><i style="height:43%"></i></div><div class="muted">Синтетический сигнал · единицы не заданы</div></div><div class="card s5"><b>Модули</b><div class="row"><span>Стеганография</span><span class="pill">Макет</span></div><div class="row"><span>Ключевое хранилище</span><span class="pill">План</span></div><div class="row"><span>Аудит веб-приложений</span><span class="pill">План</span></div><div class="row"><span>Граф знаний</span><span class="pill">Макет</span></div></div></div></section>
+<section id="map" hidden><div class="eyebrow">Геоданные · локальный импорт</div><h1>Карта объектов</h1><p>Загрузите собственный GeoJSON FeatureCollection с геометрией Point. Данные обрабатываются локально; сетевые фиды воздушных и морских объектов пока не подключены.</p><div class="card"><label>GeoJSON-файл (до 2 МиБ) <input id="geoFile" type="file" accept=".json,.geojson,application/geo+json,application/json"></label><p class="muted">Каждый объект должен содержать properties.source и properties.observedAt. Дополнительно поддерживаются name, objectType, country и confidence (0–1). Максимум 2000 точек.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0"><input id="geoSearch" type="search" placeholder="Поиск по объектам и источникам" aria-label="Поиск по объектам и источникам"><select id="geoCountry" aria-label="Фильтр по стране"><option value="">Все страны</option></select><select id="geoType" aria-label="Фильтр по типу"><option value="">Все типы</option></select><input id="geoFrom" type="date" aria-label="Наблюдения с даты"><input id="geoTo" type="date" aria-label="Наблюдения по дату"></div><p><button class="action" id="geoExport" type="button" disabled>Экспорт видимых объектов CSV</button> <span id="geoCount" class="muted">0 объектов</span></p><p><button class="action" id="geoClear" type="button">Очистить слой</button></p><p id="geoStatus" class="muted" aria-live="polite">Слой пуст. Импортированные координаты не отправляются на сервер.</p><div style="overflow:auto;background:#0b1520;border:1px solid #29394d;border-radius:8px"><svg id="geoPlot" viewBox="0 0 900 420" role="img" aria-label="Локальный график координат долготы и широты" style="width:100%;min-width:500px;display:block"><g stroke="#29394d" stroke-width="1"><path d="M28 210H872M450 28V392M169 28V392M731 28V392M28 119H872M28 301H872"/></g><g fill="#91a2b8" font-size="12"><text x="28" y="412">−180°</text><text x="430" y="412">0°</text><text x="835" y="412">180°</text><text x="4" y="32">90°</text><text x="4" y="214">0°</text><text x="0" y="394">−90°</text></g><g id="geoPoints"></g></svg></div><div id="geoLegend" class="muted" aria-label="Легенда по странам"></div><article id="geoDetails" class="card" aria-live="polite" style="margin:12px 0;padding:12px">Выберите точку на графике или строку таблицы, чтобы посмотреть сведения об объекте.</article><div style="overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th align="left">Объект</th><th align="left">Тип</th><th align="left">Страна</th><th align="left">Источник</th><th align="left">Время наблюдения</th><th align="right">Координаты</th></tr></thead><tbody id="geoRows"></tbody></table></div></div></section>
+<section id="countries" hidden><div class="eyebrow">Источники</div><h1>Страны и наборы данных</h1><div class="card"><p>Каталог стран, категорий источников, лицензий, временных меток, географического охвата и качества данных.</p><div class="row">Открытые государственные данные <span class="pill">Планируется</span></div><div class="row">Публичные авиационные и морские фиды <span class="pill">Планируется</span></div><div class="row">Исторические архивы <span class="pill">Планируется</span></div></div></section>
+<section id="spectrum" hidden><div class="eyebrow">Сигналы</div><h1>Энергетический спектр</h1><div class="card"><p>Локальный анализ собственного измерения. Формат входа: один числовой отсчёт на строку; первая строка может быть заголовком. Алгоритм — оконное DFT, до 4096 отсчётов.</p><label>Файл измерения <input id="spectrumFile" type="file" accept=".csv,.txt"></label><label style="display:block;margin-top:12px">Частота дискретизации (Гц) <input id="sampleRate" type="number" min="0.000001" step="any" value="1000"></label><button class="action" id="analyzeSpectrum" style="margin-top:14px">Рассчитать спектр</button> <button class="action" id="exportSpectrum" style="margin-top:14px" disabled>Экспорт JSON</button><p id="spectrumStatus" class="muted" aria-live="polite">Файл обрабатывается локально в браузере и не отправляется.</p><canvas id="spectrumChart" width="1000" height="300" style="width:100%;height:auto;background:#0b1520;border-radius:8px"></canvas><div id="spectrumSummary" class="row">Результаты появятся после анализа.</div></div></section>
+<section id="stego" hidden><div class="eyebrow">Локальная обработка файлов</div><h1>Стеганография PNG</h1><div class="card"><p>Встраивание одного файла в PNG-контейнер с последующим извлечением и проверкой SHA-256. Данные обрабатываются локально в браузере.</p><label>PNG-контейнер <input id="stegoCarrier" type="file" accept="image/png"></label><br><br><label>Файл для встраивания (до 8 МиБ) <input id="stegoPayload" type="file"></label><p><button class="action" id="stegoEmbed">Создать PNG-контейнер</button> <button class="action" id="stegoExtract">Извлечь из PNG</button></p><p id="stegoStatus" class="muted" aria-live="polite">Максимальный размер скрываемого файла — 8 МиБ; фактическая ёмкость зависит от разрешения изображения.</p><a id="stegoDownload" hidden download="titan-stego.png">Сохранить результат</a><p class="notice">Используйте PNG без потерь. JPEG-сжатие, изменение размера, перекодирование, фильтры и некоторые оптимизаторы могут уничтожить скрытые данные. Это не шифрование: извлечь содержимое сможет любой, кто знает формат. Не используйте для сокрытия незаконных данных.</p></div></section>
+<section id="keys" hidden><div class="eyebrow">Локальная криптография</div><h1>Зашифрованное хранилище ключей</h1><div class="card"><p>Локальное хранилище на IndexedDB. Содержимое шифруется AES-256-GCM; ключ шифрования выводится из парольной фразы через PBKDF2-SHA-256 (310 000 итераций). Парольная фраза не сохраняется.</p><label>Парольная фраза <input id="vaultPassphrase" type="password" minlength="12" autocomplete="current-password"></label><p><button class="action" id="vaultCreate">Создать хранилище</button> <button class="action" id="vaultUnlock">Разблокировать</button> <button class="action" id="vaultLock">Заблокировать</button></p>
+<p><button class="action" id="vaultExport">Экспорт зашифрованной копии</button> <label class="action" for="vaultBackupFile">Выбрать резервную копию</label><input id="vaultBackupFile" type="file" accept="application/json,.json" hidden> <button class="action" id="vaultImport">Восстановить из файла</button></p><p class="muted">Резервная копия содержит только уже зашифрованный контейнер. Для восстановления нужна исходная парольная фраза. Файл всё равно храните в защищённом месте.</p><p id="vaultStatus" class="muted" aria-live="polite">Хранилище заблокировано. Используйте длинную уникальную парольную фразу и сохраните её отдельно: восстановить забытый пароль невозможно.</p><hr><h2>Добавить секрет</h2><label>Название <input id="vaultLabel" maxlength="80" placeholder="Например, локальный API-токен"></label><label style="display:block;margin-top:10px">Секрет <textarea id="vaultSecret" maxlength="16384" rows="3" style="width:100%;margin-top:5px;background:#0b1520;color:#e8edf5;border:1px solid #29394d;border-radius:8px;padding:10px"></textarea></label><p><button class="action" id="vaultGenerate">Создать случайный ключ 256 бит</button> <button class="action" id="vaultSave">Зашифровать и сохранить</button></p><h2>Записи</h2><div id="vaultEntries" class="muted">Разблокируйте хранилище, чтобы просмотреть записи.</div><div class="notice">Ограничения: защита зависит от безопасности устройства и браузерного профиля; вредоносный код на устройстве может прочитать секреты во время разблокировки. Это локальный MVP, не сертифицированное аппаратное хранилище и не резервная копия.</div></div></section>
+<section id="security" hidden><div class="eyebrow">Проверка с разрешением</div><h1>Аудит веб-сайтов</h1><div class="card"><p>Только системы владельца или цели с документированным разрешением. Планируются безопасные проверки конфигурации, область тестирования и отчёт.</p><label>URL тестового стенда <input type="url" placeholder="https://staging.example.test"></label><p class="muted">Сканирование и эксплуатационные действия не выполняются.</p></div></section>
+<section id="graph" hidden><div class="eyebrow">Связи</div><h1>Граф знаний</h1><div class="card"><p>Каждый узел и факт должен иметь первоисточник, дату и степень уверенности.</p><svg viewBox="0 0 700 260" style="width:100%;max-height:300px" role="img" aria-label="Схематичный граф связей"><g stroke="#45677a" stroke-width="2"><path d="M350 120L150 55M350 120L540 55M350 120L170 210M350 120L540 210"/></g><g fill="#183c3d" stroke="#65d5c2" stroke-width="2"><circle cx="350" cy="120" r="42"/><circle cx="150" cy="55" r="28"/><circle cx="540" cy="55" r="28"/><circle cx="170" cy="210" r="28"/><circle cx="540" cy="210" r="28"/></g><g fill="#e8edf5" font-size="12" text-anchor="middle"><text x="350" y="124">Факт</text><text x="150" y="59">Источник</text><text x="540" y="59">Объект</text><text x="170" y="214">Событие</text><text x="540" y="214">Документ</text></g></svg></div></section>
+<section id="reports" hidden><div class="eyebrow">Результаты</div><h1>Отчёты</h1><div class="card"><p>Методика, источники, период, исходные данные, выводы, ограничения и приложения.</p><button class="action" id="printReport">Печать / сохранить PDF</button></div></section></main></div><script src="./js/titan-spectrum.js"></script><script src="./js/titan-stego.js"></script><script src="./js/titan-vault.js"></script><script src="./js/titan-geo.js"></script>
+<script>
+document.querySelectorAll("nav button").forEach(button => button.addEventListener("click", () => {
+  document.querySelectorAll("nav button").forEach(item => item.classList.toggle("active", item === button));
+  document.querySelectorAll("main section").forEach(section => { section.hidden = section.id !== button.dataset.view; });
+}));
+document.getElementById("printReport").addEventListener("click", () => window.print());
+const geoFile = document.getElementById("geoFile");
+const geoStatus = document.getElementById("geoStatus");
+const geoPoints = document.getElementById("geoPoints");
+const geoRows = document.getElementById("geoRows");
+const geoLegend = document.getElementById("geoLegend");
+const geoPalette = ["#65d5c2", "#e8b65c", "#9e8cff", "#e58c9b", "#83b5ed", "#b8d77c", "#d69be8", "#e0a36d"];
+let geoRecords = [];
+let selectedGeoId = null;
+function geoCountryColor(country) {
+  let hash = 0;
+  for (let i = 0; i < country.length; i += 1) hash = (hash * 31 + country.charCodeAt(i)) | 0;
+  return geoPalette[Math.abs(hash) % geoPalette.length];
+}
+function renderGeoLayer() {
+  const ns = "http://www.w3.org/2000/svg";
+  geoPoints.replaceChildren(); geoRows.replaceChildren(); geoLegend.replaceChildren();
+  const query = document.getElementById("geoSearch").value.trim().toLocaleLowerCase();
+  const countryFilter = document.getElementById("geoCountry").value;
+  const typeFilter = document.getElementById("geoType").value;
+  const from = document.getElementById("geoFrom").value;
+  const to = document.getElementById("geoTo").value;
+  const visible = geoRecords.filter(item => {
+    const haystack = [item.name,item.objectType,item.country,item.source].join(" ").toLocaleLowerCase();
+    const day = item.observedAt.slice(0,10);
+    return (!query || haystack.includes(query)) && (!countryFilter || item.country === countryFilter) && (!typeFilter || item.objectType === typeFilter) && (!from || day >= from) && (!to || day <= to);
+  });
+  document.getElementById("geoCount").textContent = visible.length + " из " + geoRecords.length + " объектов";
+  document.getElementById("geoExport").disabled = visible.length === 0;
+  const positions = window.TitanGeo.project(visible);
+  const detail = document.getElementById("geoDetails");
+  const selected = visible.find(item => item.id === selectedGeoId);
+  if (!selected) { selectedGeoId = null; detail.textContent = "Выберите точку на графике или строку таблицы, чтобы посмотреть сведения об объекте."; }
+  else { detail.textContent = selected.name + " · " + selected.objectType + " · " + selected.country + " · " + selected.source + " · " + selected.observedAt + " · " + selected.latitude.toFixed(5) + ", " + selected.longitude.toFixed(5) + (selected.confidence == null ? "" : " · confidence " + selected.confidence); }
+  const countries = [...new Set(visible.map(item => item.country))];
+  countries.forEach(country => {
+    const item = document.createElement("span");
+    item.style.display = "inline-block"; item.style.marginRight = "14px"; item.style.padding = "5px 0";
+    const dot = document.createElement("span"); dot.textContent = "● "; dot.style.color = geoCountryColor(country);
+    item.append(dot, document.createTextNode(country)); geoLegend.append(item);
+  });
+  visible.forEach((item, index) => {
+    const circle = document.createElementNS(ns, "circle");
+    circle.setAttribute("cx", String(positions[index].x)); circle.setAttribute("cy", String(positions[index].y));
+    circle.setAttribute("r", item.id === selectedGeoId ? "9" : "5"); circle.setAttribute("fill", geoCountryColor(item.country));
+    circle.setAttribute("tabindex", "0"); circle.setAttribute("role", "button"); circle.setAttribute("aria-label", item.name + ", " + item.country);
+    circle.style.cursor = "pointer";
+    const selectPoint = () => { selectedGeoId = item.id; renderGeoLayer(); };
+    circle.addEventListener("click", selectPoint); circle.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectPoint(); } });
+    circle.setAttribute("stroke", "#07111b"); circle.setAttribute("stroke-width", "1.5");
+    const title = document.createElementNS(ns, "title");
+    title.textContent = item.name + " · " + item.country + " · " + item.source + " · " + item.observedAt;
+    circle.append(title); geoPoints.append(circle);
+    const row = document.createElement("tr");
+    [item.name, item.objectType, item.country, item.source, item.observedAt, item.latitude.toFixed(5) + ", " + item.longitude.toFixed(5)].forEach(value => {
+      const cell = document.createElement("td"); cell.textContent = value; cell.style.padding = "8px 5px"; cell.style.borderBottom = "1px solid #29394d"; row.append(cell);
+    });
+    row.tabIndex = 0; row.style.cursor = "pointer"; row.setAttribute("aria-label", "Выбрать объект " + item.name);
+    row.addEventListener("click", () => { selectedGeoId = item.id; renderGeoLayer(); });
+    row.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectedGeoId = item.id; renderGeoLayer(); } });
+    geoRows.append(row);
+  });
+}
+["geoSearch","geoCountry","geoType","geoFrom","geoTo"].forEach(id => document.getElementById(id).addEventListener("input", renderGeoLayer));
+function refreshGeoFilters() {
+ const country=document.getElementById("geoCountry"), type=document.getElementById("geoType"), c=country.value, t=type.value;
+ country.replaceChildren(new Option("Все страны","")); type.replaceChildren(new Option("Все типы",""));
+ [...new Set(geoRecords.map(x=>x.country))].sort().forEach(x=>country.add(new Option(x,x)));
+ [...new Set(geoRecords.map(x=>x.objectType))].sort().forEach(x=>type.add(new Option(x,x)));
+ country.value=c; type.value=t;
+}
+document.getElementById("geoExport").addEventListener("click",()=>{
+ const q=document.getElementById("geoSearch").value.trim().toLocaleLowerCase(),c=document.getElementById("geoCountry").value,t=document.getElementById("geoType").value,f=document.getElementById("geoFrom").value,to=document.getElementById("geoTo").value;
+ const rows=geoRecords.filter(x=>[x.name,x.objectType,x.country,x.source].join(" ").toLocaleLowerCase().includes(q)&&(!c||x.country===c)&&(!t||x.objectType===t)&&(!f||x.observedAt.slice(0,10)>=f)&&(!to||x.observedAt.slice(0,10)<=to));
+ const cell=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const csv=["name,type,country,source,observedAt,latitude,longitude,confidence",...rows.map(x=>[x.name,x.objectType,x.country,x.source,x.observedAt,x.latitude,x.longitude,x.confidence].map(cell).join(","))].join("\r\n");
+ const url=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="titan-geo-filtered.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+geoFile.addEventListener("change", async () => {
+  try {
+    if (!geoFile.files[0]) return;
+    const parsed = await window.TitanGeo.readGeoJSONFile(geoFile.files[0]);
+    geoRecords = parsed; selectedGeoId = null; refreshGeoFilters(); renderGeoLayer();
+    geoStatus.textContent = "Загружено объектов: " + geoRecords.length + ". Координаты отображены на схематичной равнопромежуточной проекции; это не навигационная карта. Источники и время приведены из свойств файла.";
+  } catch (error) { geoStatus.textContent = error.message; }
+});
+document.getElementById("geoClear").addEventListener("click", () => {
+  geoRecords = []; selectedGeoId = null; geoFile.value = ""; document.getElementById("geoSearch").value=""; document.getElementById("geoFrom").value=""; document.getElementById("geoTo").value=""; refreshGeoFilters(); renderGeoLayer();
+  geoStatus.textContent = "Слой очищен.";
+});
+
+const stegoCarrier = document.getElementById("stegoCarrier");
+const stegoPayload = document.getElementById("stegoPayload");
+const stegoStatus = document.getElementById("stegoStatus");
+const stegoDownload = document.getElementById("stegoDownload");
+let stegoObjectUrl = null;
+document.getElementById("stegoEmbed").addEventListener("click", async () => {
+  try {
+    if (!stegoCarrier.files[0] || !stegoPayload.files[0]) throw new Error("Выберите PNG-контейнер и файл для встраивания.");
+    const result = await window.TitanStego.encodeImage(stegoCarrier.files[0], stegoPayload.files[0]);
+    if (stegoObjectUrl) URL.revokeObjectURL(stegoObjectUrl);
+    stegoObjectUrl = URL.createObjectURL(result.blob);
+    stegoDownload.href = stegoObjectUrl;
+    stegoDownload.download = "titan-stego.png";
+    stegoDownload.hidden = false;
+    stegoStatus.textContent = "Создан PNG " + result.width + "×" + result.height + "; скрытый файл: " + result.payloadName + " (" + result.payloadBytes + " байт).";
+  } catch (error) { stegoStatus.textContent = error.message; }
+});
+document.getElementById("stegoExtract").addEventListener("click", async () => {
+  try {
+    if (!stegoCarrier.files[0]) throw new Error("Выберите исходный PNG-контейнер.");
+    const blob = await window.TitanStego.decodeImage(stegoCarrier.files[0]);
+    if (stegoObjectUrl) URL.revokeObjectURL(stegoObjectUrl);
+    stegoObjectUrl = URL.createObjectURL(blob);
+    stegoDownload.href = stegoObjectUrl;
+    stegoDownload.download = "titan-extracted.bin";
+    stegoDownload.hidden = false;
+    stegoStatus.textContent = "Файл извлечён; SHA-256 проверен. Сохраните результат по ссылке ниже.";
+  } catch (error) { stegoStatus.textContent = error.message; }
+});
+
+const vaultStatus = document.getElementById("vaultStatus");
+const vaultEntries = document.getElementById("vaultEntries");
+const vaultPassphrase = document.getElementById("vaultPassphrase");
+function renderVaultEntries() {
+  vaultEntries.replaceChildren();
+  const entries = window.TitanVault.list();
+  if (!entries.length) { vaultEntries.textContent = "Хранилище пока пусто."; return; }
+  entries.forEach(entry => {
+    const row = document.createElement("div"); row.className = "row";
+    const label = document.createElement("span"); label.textContent = entry.label + " · " + new Date(entry.createdAt).toLocaleString("ru-RU");
+    const reveal = document.createElement("button"); reveal.className = "action"; reveal.textContent = "Показать";
+    reveal.addEventListener("click", () => { const value = window.TitanVault.get(entry.id); vaultStatus.textContent = entry.label + ": " + value; });
+    const remove = document.createElement("button"); remove.className = "action"; remove.textContent = "Удалить";
+    remove.addEventListener("click", async () => { await window.TitanVault.remove(entry.id); renderVaultEntries(); vaultStatus.textContent = "Запись удалена."; });
+    row.append(label, reveal, remove); vaultEntries.append(row);
+  });
+}
+document.getElementById("vaultCreate").addEventListener("click", async () => {
+  try { await window.TitanVault.create(vaultPassphrase.value); renderVaultEntries(); vaultStatus.textContent = "Хранилище создано и разблокировано."; }
+  catch (error) { vaultStatus.textContent = error.message; }
+});
+document.getElementById("vaultUnlock").addEventListener("click", async () => {
+  try { await window.TitanVault.unlock(vaultPassphrase.value); renderVaultEntries(); vaultStatus.textContent = "Хранилище разблокировано."; }
+  catch (error) { vaultStatus.textContent = error.message; }
+});
+document.getElementById("vaultLock").addEventListener("click", () => {
+  window.TitanVault.lock(); vaultPassphrase.value = ""; vaultEntries.textContent = "Хранилище заблокировано."; vaultStatus.textContent = "Секреты очищены из состояния приложения.";
+});
+document.getElementById("vaultExport").addEventListener("click", async () => {
+  try {
+    const backup = await window.TitanVault.exportBackup();
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = "titan-vault-backup.json"; link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    vaultStatus.textContent = "Зашифрованная резервная копия экспортирована. Парольная фраза в файл не включена.";
+  } catch (error) { vaultStatus.textContent = error.message; }
+});
+document.getElementById("vaultImport").addEventListener("click", async () => {
+  try {
+    const file = document.getElementById("vaultBackupFile").files[0];
+    if (!file) throw new Error("Сначала выберите JSON-файл резервной копии.");
+    if (file.size > 16 * 1024 * 1024 + 4096) throw new Error("Файл резервной копии превышает допустимый размер 16 МиБ.");
+    const backup = JSON.parse(await file.text());
+    window.TitanVault.validateBackup(backup);
+    const existing = await window.TitanVault.hasVault();
+    const replaceExisting = existing && window.confirm("В этом браузере уже есть хранилище. Заменить его данными из проверенной резервной копии? Текущие записи будут перезаписаны.");
+    if (existing && !replaceExisting) {
+      vaultStatus.textContent = "Импорт отменён. Существующее хранилище не изменено.";
+      return;
+    }
+    await window.TitanVault.importBackup(vaultPassphrase.value, backup, replaceExisting);
+    renderVaultEntries();
+    vaultStatus.textContent = "Хранилище восстановлено и разблокировано. Проверьте записи перед продолжением.";
+  } catch (error) { vaultStatus.textContent = error.message; }
+});
+document.getElementById("vaultGenerate").addEventListener("click", () => {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  document.getElementById("vaultSecret").value = Array.from(bytes, value => value.toString(16).padStart(2, "0")).join("");
+});
+document.getElementById("vaultSave").addEventListener("click", async () => {
+  try { await window.TitanVault.put(document.getElementById("vaultLabel").value, document.getElementById("vaultSecret").value); document.getElementById("vaultSecret").value = ""; renderVaultEntries(); vaultStatus.textContent = "Секрет зашифрован и сохранён локально."; }
+  catch (error) { vaultStatus.textContent = error.message; }
+});
+let latestSpectrum = null;
+const spectrumFile = document.getElementById("spectrumFile");
+const spectrumStatus = document.getElementById("spectrumStatus");
+const spectrumCanvas = document.getElementById("spectrumChart");
+const spectrumSummary = document.getElementById("spectrumSummary");
+document.getElementById("analyzeSpectrum").addEventListener("click", async () => {
+  try {
+    if (!spectrumFile.files || !spectrumFile.files[0]) throw new Error("Сначала выберите файл измерения.");
+    const samples = window.TitanSpectrum.parseNumericSamples(await spectrumFile.files[0].text());
+    const result = window.TitanSpectrum.analyze(samples, Number(document.getElementById("sampleRate").value));
+    latestSpectrum = { fileName: spectrumFile.files[0].name, analyzedAt: new Date().toISOString(), method: "Hann-windowed DFT", ...result };
+    const context = spectrumCanvas.getContext("2d");
+    const width = spectrumCanvas.width, height = spectrumCanvas.height;
+    context.clearRect(0, 0, width, height);
+    context.strokeStyle = "#294258"; context.lineWidth = 1;
+    for (let i = 0; i < 5; i += 1) {
+      const y = 16 + i * (height - 32) / 4;
+      context.beginPath(); context.moveTo(48, y); context.lineTo(width - 16, y); context.stroke();
+    }
+    const maxPower = Math.max(...result.bins.map(bin => bin.power), 1e-12);
+    context.fillStyle = "#65d5c2";
+    result.bins.forEach((bin, i) => {
+      const x = 48 + i * (width - 64) / Math.max(1, result.bins.length - 1);
+      const barHeight = (bin.power / maxPower) * (height - 40);
+      context.fillRect(x, height - 20 - barHeight, Math.max(1, (width - 64) / result.bins.length - 1), barHeight);
+    });
+    context.fillStyle = "#91a2b8"; context.font = "14px system-ui";
+    context.fillText("0 Hz", 48, height - 4);
+    context.fillText(result.nyquistFrequency.toFixed(2) + " Hz", width - 100, height - 4);
+    spectrumSummary.textContent = "Пиковая частота: " + result.peakFrequency.toFixed(4) + " Гц · Амплитуда: " + result.peakAmplitude.toFixed(4) + " · Разрешение: " + result.frequencyResolution.toFixed(4) + " Гц · Отсчётов: " + result.sampleCount;
+    spectrumStatus.textContent = "Расчёт выполнен локально. Оценка зависит от частоты дискретизации и качества исходного измерения.";
+    document.getElementById("exportSpectrum").disabled = false;
+  } catch (error) {
+    latestSpectrum = null;
+    document.getElementById("exportSpectrum").disabled = true;
+    spectrumStatus.textContent = error.message;
+  }
+});
+document.getElementById("exportSpectrum").addEventListener("click", () => {
+  if (!latestSpectrum) return;
+  const blob = new Blob([JSON.stringify(latestSpectrum, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a"); link.href = url; link.download = "titan-spectrum-report.json"; link.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script>
+</body></html>

@@ -6,9 +6,9 @@ class RSLNApp {
     // Версия и идентификаторы системы
     this.version = '6.0.0-QUANTUM';
     this.sessionId = this.generateQuantumId();
-    this.quantumMode = true;
-    this.neuralActive = true;
-    this.securityLevel = 'QUANTUM';
+    this.quantumMode = false;
+    this.neuralActive = false;
+    this.securityLevel = 'BASIC';
     
     // Статистика системы
     this.stats = {
@@ -101,8 +101,8 @@ class RSLNApp {
   
   // Настройка обработчиков событий
   setupEventListeners() {
-    // Мониторинг открытия DevTools
-    this.setupDevToolsMonitor();
+    // Инструменты разработчика — штатная часть браузера.
+    // Не блокируем отладку и не запускаем destructive panic при их открытии.
   }
   
   // Мониторинг открытия инструментов разработчика
@@ -133,6 +133,17 @@ class RSLNApp {
   
   // Загрузка модуля
   async loadModule(moduleName) {
+    const allowedModules = new Set([
+      'dashboard', 'crypto', 'stego', 'keys', 'quantum',
+      'network', 'ai', 'visualization', 'office'
+    ]);
+    if (typeof moduleName !== 'string' || !allowedModules.has(moduleName)) {
+      showToast('❌ Неизвестный модуль', 'error');
+      return;
+    }
+    // A newer navigation request invalidates any older delayed render.
+    const requestId = (this._moduleLoadRequestId || 0) + 1;
+    this._moduleLoadRequestId = requestId;
     try {
       console.log(`📥 Загрузка модуля: ${moduleName}`);
       showToast(`📥 Загрузка модуля: ${moduleName}`, 'info');
@@ -141,7 +152,14 @@ class RSLNApp {
       
       // Специальная обработка для дашборда
       if (moduleName === 'dashboard') {
-        this.loadDashboard();
+        this.loadDashboard(requestId);
+        return;
+      }
+      if (moduleName === 'office') {
+        const officeScript = window.OfficeUniversal;
+        if (!officeScript || typeof officeScript.mount !== 'function') throw new Error('Офисный модуль недоступен.');
+        container.replaceChildren();
+        officeScript.mount(container);
         return;
       }
       
@@ -150,6 +168,7 @@ class RSLNApp {
       
       // Для демонстрации имитируем загрузку
       setTimeout(() => {
+        if (requestId !== this._moduleLoadRequestId) return;
         container.innerHTML = `
           <div class="module-content">
             <h2 class="module-title"><i class="fas fa-${this.getModuleIcon(moduleName)}"></i> ${this.getModuleTitle(moduleName)}</h2>
@@ -170,17 +189,27 @@ class RSLNApp {
       }, 800);
       
     } catch (error) {
+      if (requestId !== this._moduleLoadRequestId) return;
       console.error(`❌ Ошибка загрузки модуля ${moduleName}:`, error);
-      document.getElementById('module-container').innerHTML = `
-        <div class="module-error">
-          <h2><i class="fas fa-exclamation-triangle"></i> Ошибка загрузки модуля</h2>
-          <p>Модуль "${moduleName}" не может быть загружен</p>
-          <p class="error-details">${error.message}</p>
-          <button class="btn btn-primary" onclick="window.rslApp.loadModule('dashboard')">
-            <i class="fas fa-tachometer-alt"></i> Вернуться на дашборд
-          </button>
-        </div>
-      `;
+      const container = document.getElementById('module-container');
+      if (container) {
+        const panel = document.createElement('div');
+        panel.className = 'module-error';
+        const heading = document.createElement('h2');
+        heading.textContent = 'Ошибка загрузки модуля';
+        const message = document.createElement('p');
+        message.textContent = 'Не удалось загрузить выбранный модуль.';
+        const details = document.createElement('p');
+        details.className = 'error-details';
+        details.textContent = error && error.message ? String(error.message) : 'Неизвестная ошибка';
+        const button = document.createElement('button');
+        button.className = 'btn btn-primary';
+        button.type = 'button';
+        button.textContent = 'Вернуться на дашборд';
+        button.addEventListener('click', () => this.loadModule('dashboard'));
+        panel.append(heading, message, details, button);
+        container.replaceChildren(panel);
+      }
     }
   }
   
@@ -193,7 +222,8 @@ class RSLNApp {
       'quantum': 'atom',
       'network': 'network-wired',
       'ai': 'brain',
-      'visualization': 'chart-bar'
+      'visualization': 'chart-bar',
+      'office': 'file-word'
     };
     return icons[moduleName] || 'cog';
   }
@@ -207,7 +237,8 @@ class RSLNApp {
       'quantum': 'Квантовая криптография',
       'network': 'Сетевые функции',
       'ai': 'Искусственный интеллект',
-      'visualization': 'Визуализация данных'
+      'visualization': 'Визуализация данных',
+      'office': 'Office Universal'
     };
     return titles[moduleName] || 'Неизвестный модуль';
   }
@@ -215,70 +246,42 @@ class RSLNApp {
   // Получение описания для модуля
   getModuleDescription(moduleName) {
     const descriptions = {
-      'crypto': 'Шифрование и дешифрование данных с использованием квантово-безопасных алгоритмов',
-      'stego': 'Скрытие информации в медиафайлах с адаптивным кодированием',
-      'keys': 'Генерация, хранение и управление криптографическими ключами',
-      'quantum': 'Квантовое распределение ключей и постквантовые алгоритмы',
-      'network': 'Безопасное P2P взаимодействие и защищенная передача данных',
-      'ai': 'Анализ угроз и автоматическая оптимизация безопасности с помощью ИИ',
-      'visualization': '3D визуализация криптографических процессов и данных'
+      'crypto': 'Локальное шифрование AES-256-GCM с выводом ключа из парольной фразы через PBKDF2-SHA-256',
+      'stego': 'Не реализовано: инструменты стеганографии пока недоступны.',
+      'keys': 'Не реализовано: постоянное хранилище ключей и управление ими пока недоступны.',
+      'quantum': 'Не реализовано: приложение не выполняет QKD и не использует постквантовые алгоритмы.',
+      'network': 'Не реализовано: защищённый P2P-канал и сетевой протокол отсутствуют.',
+      'ai': 'Не реализовано: AI-анализ угроз и автоматическая оптимизация отсутствуют.',
+      'visualization': 'Не реализовано: интерактивная визуализация криптографических процессов пока отсутствует.',
+      'office': 'Локальный офисный пакет: текстовые документы, CSV-таблицы и заметки с импортом и экспортом файлов.'
     };
     return descriptions[moduleName] || 'Модуль без описания';
   }
   
   // Получение элементов управления для модуля
   getModuleControls(moduleName) {
-    switch(moduleName) {
-      case 'crypto':
-        return `
-          <button class="btn btn-crypto" onclick="encryptData()">
-            <i class="fas fa-lock"></i> Зашифровать
-          </button>
-          <button class="btn btn-decrypt" onclick="decryptData()">
-            <i class="fas fa-unlock"></i> Расшифровать
-          </button>
-          <button class="btn btn-generate" onclick="generateKeyPair()">
-            <i class="fas fa-key"></i> Сгенерировать ключи
-          </button>
-        `;
-      case 'stego':
-        return `
-          <button class="btn btn-primary" onclick="hideMessage()">
-            <i class="fas fa-eye-slash"></i> Скрыть сообщение
-          </button>
-          <button class="btn btn-secondary" onclick="extractMessage()">
-            <i class="fas fa-eye"></i> Извлечь сообщение
-          </button>
-          <button class="btn btn-info" onclick="analyzeStego()">
-            <i class="fas fa-search"></i> Анализировать
-          </button>
-        `;
-      case 'quantum':
-        return `
-          <button class="btn btn-quantum" onclick="simulateQKD()">
-            <i class="fas fa-atom"></i> Симуляция QKD
-          </button>
-          <button class="btn btn-random" onclick="generateQuantumRandom()">
-            <i class="fas fa-dice"></i> Квантовый ГСЧ
-          </button>
-          <button class="btn btn-postquantum" onclick="testPostQuantum()">
-            <i class="fas fa-shield-alt"></i> Постквантовые алгоритмы
-          </button>
-        `;
-      default:
-        return `
-          <button class="btn btn-primary">
-            <i class="fas fa-play"></i> Запустить
-          </button>
-          <button class="btn btn-secondary">
-            <i class="fas fa-cogs"></i> Настроить
-          </button>
-        `;
+    if (moduleName === 'crypto') {
+      return `
+        <button class="btn btn-crypto" onclick="encryptData()">
+          <i class="fas fa-lock"></i> Зашифровать
+        </button>
+        <button class="btn btn-decrypt" onclick="decryptData()">
+          <i class="fas fa-unlock"></i> Расшифровать
+        </button>
+        <button class="btn btn-generate" onclick="generatePassword()">
+          <i class="fas fa-key"></i> Создать пароль
+        </button>
+      `;
     }
+    return `
+      <button class="btn btn-secondary" type="button" disabled aria-disabled="true">
+        <i class="fas fa-hourglass-half"></i> Модуль ещё не реализован
+      </button>
+    `;
   }
-  
+
   // Загрузка дашборда
-  loadDashboard() {
+  loadDashboard(requestId = this._moduleLoadRequestId) {
     const container = document.getElementById('module-container');
     
     container.innerHTML = `
@@ -312,11 +315,11 @@ class RSLNApp {
           <div class="alerts-container">
             <div class="alert-item alert-info">
               <i class="fas fa-info-circle"></i>
-              <span>Система работает в штатном режиме</span>
+              <span>Демонстрационный режим: системные проверки не выполнялись</span>
             </div>
             <div class="alert-item alert-success">
               <i class="fas fa-check-circle"></i>
-              <span>Последняя проверка безопасности пройдена</span>
+              <span>Безопасность не подтверждена независимым аудитом</span>
             </div>
           </div>
         </div>
@@ -325,56 +328,50 @@ class RSLNApp {
     
     // Инициализация графиков после загрузки контента
     setTimeout(() => {
+      if (requestId !== this._moduleLoadRequestId) return;
+      if (!document.getElementById('total-operations')) return;
       this.updateDashboardStats();
     }, 100);
   }
   
   // Обновление статистики дашборда
   updateDashboardStats() {
-    document.getElementById('total-operations').textContent = this.stats.operations;
-    document.getElementById('encryption-count').textContent = this.stats.encryptions;
-    document.getElementById('keys-generated').textContent = this.stats.keysGenerated;
-    document.getElementById('ai-analyses').textContent = this.stats.neuralAnalyses;
+    const statsElements = {
+      'total-operations': this.stats.operations,
+      'encryption-count': this.stats.encryptions,
+      'keys-generated': this.stats.keysGenerated,
+      'ai-analyses': this.stats.neuralAnalyses
+    };
+    for (const [id, value] of Object.entries(statsElements)) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = String(value);
+    }
     
     // Обновление статуса в сайдбаре
-    document.getElementById('modules-status').textContent = `15/15`;
-    document.getElementById('system-id').textContent = `Q-ID:${this.sessionId.slice(0, 8)}`;
+    const modulesStatus = document.getElementById('modules-status');
+    if (modulesStatus) modulesStatus.textContent = 'Не проверено';
+    const systemId = document.getElementById('system-id');
+    if (systemId) systemId.textContent = `ID:${this.sessionId.slice(0, 8)}`;
   }
   
   // Инициализация системного мониторинга
   initSystemMonitor() {
-    setInterval(() => {
-      // Симуляция использования CPU
-      const cpuUsage = Math.floor(Math.random() * 30) + 10;
-      document.getElementById('cpu-usage').textContent = `${cpuUsage}%`;
-      
-      // Симуляция использования памяти
-      const memoryUsage = (Math.random() * 200 + 100).toFixed(1);
-      document.getElementById('memory-usage').textContent = `${memoryUsage} MB`;
-      
-      // Симуляция сетевого статуса
-      const statuses = ['Защищено', 'Контролируется', 'Нормальная активность'];
-      const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
-      document.getElementById('network-status').textContent = randomStatus;
-      
-      // Симуляция квантовых операций
-      if (Math.random() > 0.7) {
-        this.stats.quantumOperations++;
-        document.getElementById('quantum-ops').textContent = this.stats.quantumOperations;
-      }
-      
-      // Симуляция точности ИИ
-      const aiAccuracy = Math.floor(Math.random() * 15) + 85;
-      document.getElementById('ai-accuracy').textContent = `${aiAccuracy}%`;
-      
-      // Обновление статистики каждые 5 секунд
-      if (Math.random() > 0.8) {
-        this.updateDashboardStats();
-      }
-      
-    }, 2000);
+    // Browser pages cannot reliably inspect host CPU/RAM or verify network security.
+    // Show unavailable values instead of fabricated random telemetry.
+    const unavailable = {
+      'cpu-usage': 'Н/Д',
+      'memory-usage': 'Н/Д',
+      'network-status': 'Не проверено',
+      'ai-accuracy': 'Н/Д'
+    };
+    for (const [id, value] of Object.entries(unavailable)) {
+      const element = document.getElementById(id);
+      if (element) element.textContent = value;
+    }
+    const quantumOps = document.getElementById('quantum-ops');
+    if (quantumOps) quantumOps.textContent = String(this.stats.quantumOperations);
   }
-  
+
   // Активация безопасного режима
   activateSafeMode() {
     console.log('🛡️ Активация безопасного режима');
@@ -400,7 +397,7 @@ class RSLNApp {
     document.getElementById('module-container').innerHTML = `
       <div class="emergency-shutdown">
         <h1>🚨 СИСТЕМА ЭКСТРЕННО ОТКЛЮЧЕНА</h1>
-        <p>Все криптографические операции приостановлены</p>
+        <p>Интерфейс переведён в режим остановки. Данные и файлы не удаляются.</p>
         <p>Для восстановления работы требуется перезагрузка системы</p>
         <button class="btn btn-restart" onclick="location.reload()">
           <i class="fas fa-redo"></i> Перезагрузить систему
@@ -418,15 +415,15 @@ class RSLNApp {
   
   // Обновление статуса загрузки модулей
   updateModuleStatus() {
-    const loadedCount = 15;
-    const totalCount = 15;
-    
-    document.getElementById('modules-status').textContent = `${loadedCount}/${totalCount}`;
-    
-    if (loadedCount === totalCount) {
-      document.querySelector('.status-value').textContent = 'Все системы в норме';
-      document.querySelector('.status-value').className = 'status-value status-ok';
-    }
+    // Do not report a module as healthy merely because a fixed counter says 15/15.
+    const status = document.getElementById('modules-status');
+    if (status) status.textContent = 'Не проверено';
+    document.querySelectorAll('.security-status .status-value').forEach(element => {
+      element.textContent = 'Не проверено';
+      element.className = 'status-value status-warning';
+    });
+    const score = document.getElementById('security-score');
+    if (score) score.textContent = 'Н/Д';
   }
 }
 
@@ -435,9 +432,16 @@ window.rslApp = null;
 
 // Функция для активации квантового режима паники
 function activateQuantumPanic() {
-  if (window.rslApp && window.rslApp.emergencyShutdown) {
-    window.rslApp.emergencyShutdown();
-  } else {
-    document.body.innerHTML = '<div class="emergency-screen"><h1>🚨 КВАНТОВЫЙ СБРОС АКТИВИРОВАН</h1><p>Все данные уничтожены</p></div>';
+  if (window.rslApp && typeof window.rslApp.activateSafeMode === 'function') {
+    window.rslApp.activateSafeMode();
+    return;
   }
+  const notice = document.createElement('div');
+  notice.className = 'emergency-screen';
+  const heading = document.createElement('h1');
+  heading.textContent = 'Безопасный режим';
+  const message = document.createElement('p');
+  message.textContent = 'Интерфейс остановлен. Файлы и пользовательские данные не удалялись.';
+  notice.append(heading, message);
+  document.body.replaceChildren(notice);
 }

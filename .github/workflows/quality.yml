@@ -1,0 +1,25 @@
+name: Quality checks (masked crypto UI and browser tests)
+
+on:
+  push:
+    branches: [main, "improvements/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check rsl-v6/js/core/crypto.js
+          node --check rsl-v6/js/core/app.js
+          node --check rsl-v6/js/utils.js
+      - name: Check inline browser script syntax
+        run: node tests/check-inline.cjs
+      - name: Run cryptography and utility tests
+        run: node --test tests/*.test.cjs
