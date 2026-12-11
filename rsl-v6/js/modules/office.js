@@ -193,6 +193,7 @@
 
     function applyHistory(direction) {
       editor.value = histories[active][direction]();
+      updateCount();
       workspace[active] = editor.value;
       persist();
       refreshHistoryControls();
@@ -213,6 +214,7 @@
       workspace[active] = editor.value;
       active = tab;
       editor.value = workspace[active];
+      updateCount();
       label.textContent = tab === 'document' ? 'Текстовый документ' : tab === 'spreadsheet' ? 'Таблица в формате CSV' : 'Заметки';
       editor.placeholder = tab === 'spreadsheet' ? 'Заголовок 1,Заголовок 2\nЗначение 1,Значение 2' : 'Начните вводить текст…';
       rootEl.querySelectorAll('[data-tab]').forEach(button => button.setAttribute('aria-selected', String(button.dataset.tab === tab)));
@@ -291,6 +293,7 @@
     });
 
     editor.addEventListener('input', () => {
+      updateCount();
       workspace[active] = editor.value;
       histories[active].push(editor.value);
       refreshHistoryControls();
@@ -324,6 +327,7 @@
           histories.spreadsheet = createHistory(workspace.spreadsheet);
           histories.notes = createHistory(workspace.notes);
           editor.value = workspace[active];
+          updateCount();
           label.textContent = active === 'document' ? 'Текстовый документ' : active === 'spreadsheet' ? 'Таблица в формате CSV' : 'Заметки';
           rootEl.querySelectorAll('[data-tab]').forEach(button => button.setAttribute('aria-selected', String(button.dataset.tab === active)));
         } else {
@@ -331,6 +335,7 @@
             ? new DOMParser().parseFromString(text, 'text/html').body.textContent
             : text;
           editor.value = importedText;
+          updateCount();
           workspace[active] = importedText;
           histories[active].push(importedText);
         }
@@ -344,6 +349,7 @@
     });
 
     editor.value = workspace.document;
+    updateCount();
     return { getWorkspace: () => ({ ...workspace, [active]: editor.value }), switchTab, save: persist };
   }
 
