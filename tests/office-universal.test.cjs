@@ -121,3 +121,12 @@ test('Office exposes undo and redo controls for each local editor section', () =
   assert.match(source, /updateCount\(\)/);
   assert.match(source, /countStatus\.textContent/);
 });
+
+test('spreadsheet tab provides an editable grid and structural row/column controls', () => {
+  assert.match(source, /data-grid-action/);
+  assert.match(source, /function renderSpreadsheet\(\)/);
+  assert.match(source, /function commitGridChange\(\)/);
+  assert.match(source, /data-action="add-row"/);
+  assert.match(source, /data-action="add-column"/);
+  assert.match(source, /serializeCSV\(rows\)/);
+});
