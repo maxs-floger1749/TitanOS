@@ -47,7 +47,10 @@ function renderGeoLayer() {
   document.getElementById("geoCount").textContent = visible.length + " из " + geoRecords.length + " объектов";
   document.getElementById("geoExport").disabled = visible.length === 0;
   const positions = window.TitanGeo.project(visible);
-  const detail = document.getElementById("geoDetails");\n  const selected = visible.find(item => item.id === selectedGeoId);\n  if (!selected) { selectedGeoId = null; detail.textContent = "Выберите точку на графике или строку таблицы, чтобы посмотреть сведения об объекте."; }\n  else { detail.textContent = selected.name + " · " + selected.objectType + " · " + selected.country + " · " + selected.source + " · " + selected.observedAt + " · " + selected.latitude.toFixed(5) + ", " + selected.longitude.toFixed(5) + (selected.confidence == null ? "" : " · confidence " + selected.confidence); }
+  const detail = document.getElementById("geoDetails");
+  const selected = visible.find(item => item.id === selectedGeoId);
+  if (!selected) { selectedGeoId = null; detail.textContent = "Выберите точку на графике или строку таблицы, чтобы посмотреть сведения об объекте."; }
+  else { detail.textContent = selected.name + " · " + selected.objectType + " · " + selected.country + " · " + selected.source + " · " + selected.observedAt + " · " + selected.latitude.toFixed(5) + ", " + selected.longitude.toFixed(5) + (selected.confidence == null ? "" : " · confidence " + selected.confidence); }
   const countries = [...new Set(visible.map(item => item.country))];
   countries.forEach(country => {
     const item = document.createElement("span");
@@ -59,8 +62,10 @@ function renderGeoLayer() {
     const circle = document.createElementNS(ns, "circle");
     circle.setAttribute("cx", String(positions[index].x)); circle.setAttribute("cy", String(positions[index].y));
     circle.setAttribute("r", item.id === selectedGeoId ? "9" : "5"); circle.setAttribute("fill", geoCountryColor(item.country));
-    circle.setAttribute("tabindex", "0"); circle.setAttribute("role", "button"); circle.setAttribute("aria-label", item.name + ", " + item.country);\n    circle.style.cursor = "pointer";
-    const selectPoint = () => { selectedGeoId = item.id; renderGeoLayer(); };\n    circle.addEventListener("click", selectPoint); circle.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectPoint(); } });
+    circle.setAttribute("tabindex", "0"); circle.setAttribute("role", "button"); circle.setAttribute("aria-label", item.name + ", " + item.country);
+    circle.style.cursor = "pointer";
+    const selectPoint = () => { selectedGeoId = item.id; renderGeoLayer(); };
+    circle.addEventListener("click", selectPoint); circle.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectPoint(); } });
     circle.setAttribute("stroke", "#07111b"); circle.setAttribute("stroke-width", "1.5");
     const title = document.createElementNS(ns, "title");
     title.textContent = item.name + " · " + item.country + " · " + item.source + " · " + item.observedAt;
@@ -69,7 +74,10 @@ function renderGeoLayer() {
     [item.name, item.objectType, item.country, item.source, item.observedAt, item.latitude.toFixed(5) + ", " + item.longitude.toFixed(5)].forEach(value => {
       const cell = document.createElement("td"); cell.textContent = value; cell.style.padding = "8px 5px"; cell.style.borderBottom = "1px solid #29394d"; row.append(cell);
     });
-    row.tabIndex = 0; row.style.cursor = "pointer"; row.setAttribute("aria-label", "Выбрать объект " + item.name);\n    row.addEventListener("click", () => { selectedGeoId = item.id; renderGeoLayer(); });\n    row.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectedGeoId = item.id; renderGeoLayer(); } });\n    geoRows.append(row);
+    row.tabIndex = 0; row.style.cursor = "pointer"; row.setAttribute("aria-label", "Выбрать объект " + item.name);
+    row.addEventListener("click", () => { selectedGeoId = item.id; renderGeoLayer(); });
+    row.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectedGeoId = item.id; renderGeoLayer(); } });
+    geoRows.append(row);
   });
 }
 ["geoSearch","geoCountry","geoType","geoFrom","geoTo"].forEach(id => document.getElementById(id).addEventListener("input", renderGeoLayer));
@@ -84,7 +92,8 @@ document.getElementById("geoExport").addEventListener("click",()=>{
  const q=document.getElementById("geoSearch").value.trim().toLocaleLowerCase(),c=document.getElementById("geoCountry").value,t=document.getElementById("geoType").value,f=document.getElementById("geoFrom").value,to=document.getElementById("geoTo").value;
  const rows=geoRecords.filter(x=>[x.name,x.objectType,x.country,x.source].join(" ").toLocaleLowerCase().includes(q)&&(!c||x.country===c)&&(!t||x.objectType===t)&&(!f||x.observedAt.slice(0,10)>=f)&&(!to||x.observedAt.slice(0,10)<=to));
  const cell=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
- const csv=["name,type,country,source,observedAt,latitude,longitude,confidence",...rows.map(x=>[x.name,x.objectType,x.country,x.source,x.observedAt,x.latitude,x.longitude,x.confidence].map(cell).join(","))].join("\r\n");
+ const csv=["name,type,country,source,observedAt,latitude,longitude,confidence",...rows.map(x=>[x.name,x.objectType,x.country,x.source,x.observedAt,x.latitude,x.longitude,x.confidence].map(cell).join(","))].join("\r
+");
  const url=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="titan-geo-filtered.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 geoFile.addEventListener("change", async () => {
