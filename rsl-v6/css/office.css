@@ -10,3 +10,5 @@
 .office-grid-table input{width:100%;min-width:150px;padding:11px 12px;border:0;background:transparent;color:inherit;font:inherit;outline-offset:-2px}
 .office-grid-table input:focus{outline:2px solid #9b7cff;background:rgba(130,100,230,.12)}
 .office-grid-table tr:last-child td{border-bottom:0}
+
+.office-editor[hidden],.office-grid[hidden]{display:none!important}
