@@ -116,4 +116,8 @@ test('Office exposes undo and redo controls for each local editor section', () =
   assert.match(source, /data-action="redo"/);
   assert.match(source, /histories\[active\]\.push\(editor\.value\)/);
   assert.match(source, /refreshHistoryControls\(\)/);
+  assert.match(source, /data-action="find-next"/);
+  assert.match(source, /data-action="replace-all"/);
+  assert.match(source, /updateCount\(\)/);
+  assert.match(source, /countStatus\.textContent/);
 });
