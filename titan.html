@@ -92,8 +92,7 @@ document.getElementById("geoExport").addEventListener("click",()=>{
  const q=document.getElementById("geoSearch").value.trim().toLocaleLowerCase(),c=document.getElementById("geoCountry").value,t=document.getElementById("geoType").value,f=document.getElementById("geoFrom").value,to=document.getElementById("geoTo").value;
  const rows=geoRecords.filter(x=>[x.name,x.objectType,x.country,x.source].join(" ").toLocaleLowerCase().includes(q)&&(!c||x.country===c)&&(!t||x.objectType===t)&&(!f||x.observedAt.slice(0,10)>=f)&&(!to||x.observedAt.slice(0,10)<=to));
  const cell=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
- const csv=["name,type,country,source,observedAt,latitude,longitude,confidence",...rows.map(x=>[x.name,x.objectType,x.country,x.source,x.observedAt,x.latitude,x.longitude,x.confidence].map(cell).join(","))].join("\r
-");
+ const csv=["name,type,country,source,observedAt,latitude,longitude,confidence",...rows.map(x=>[x.name,x.objectType,x.country,x.source,x.observedAt,x.latitude,x.longitude,x.confidence].map(cell).join(","))].join("\r\n");
  const url=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="titan-geo-filtered.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 geoFile.addEventListener("change", async () => {
