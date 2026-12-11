@@ -151,6 +151,8 @@
         <button type="button" data-action="export">Экспортировать раздел</button>
         <button type="button" data-action="print">Печать / PDF</button>
         <button type="button" data-action="find">Найти / заменить</button>
+        <button type="button" data-action="add-row" data-grid-action hidden>＋ Строка</button>
+        <button type="button" data-action="add-column" data-grid-action hidden>＋ Столбец</button>
         <button type="button" data-action="export-all">Экспортировать проект</button>
         <input type="file" data-file hidden accept=".json,.txt,.csv,.html,text/plain,text/csv,text/html,application/json">
       </div>
@@ -163,11 +165,13 @@
       </div>
       <label class="office-editor-label" for="office-editor" data-label>Документ</label>
       <textarea id="office-editor" class="office-editor" spellcheck="true" placeholder="Начните вводить текст…"></textarea>
+      <div class="office-grid" data-grid hidden role="region" aria-label="Редактируемая таблица CSV"></div>
       <footer class="office-foot"><span data-save-status>Изменения сохраняются в этом браузере вручную или автоматически.</span><span data-count>0 слов · 0 символов</span><span>Файлы остаются на вашем устройстве</span></footer>
     `;
     container.appendChild(rootEl);
 
     const editor = rootEl.querySelector('#office-editor');
+    const grid = rootEl.querySelector('[data-grid]');
     const label = rootEl.querySelector('[data-label]');
     const status = rootEl.querySelector('[data-save-status]');
     const fileInput = rootEl.querySelector('[data-file]');
@@ -177,6 +181,43 @@
     const findStatus = rootEl.querySelector('[data-find-status]');
     const countStatus = rootEl.querySelector('[data-count]');
     let lastFindIndex = -1;
+    function spreadsheetRows() {
+      let rows = parseCSV(editor.value);
+      if (!rows.length) rows = [['']];
+      const width = Math.max(1, ...rows.map(row => row.length));
+      return rows.map(row => Array.from({ length: width }, (_, index) => row[index] ?? ''));
+    }
+    function renderSpreadsheet() {
+      const rows = spreadsheetRows();
+      grid.replaceChildren();
+      const table = document.createElement('table');
+      table.className = 'office-grid-table';
+      const body = document.createElement('tbody');
+      rows.forEach((row, rowIndex) => {
+        const tr = document.createElement('tr');
+        row.forEach((value, colIndex) => {
+          const cell = document.createElement(rowIndex === 0 ? 'th' : 'td');
+          const input = document.createElement('input');
+          input.type = 'text'; input.value = value;
+          input.setAttribute('aria-label', 'Строка ' + (rowIndex + 1) + ', столбец ' + (colIndex + 1));
+          input.dataset.row = String(rowIndex); input.dataset.col = String(colIndex);
+          cell.appendChild(input); tr.appendChild(cell);
+        });
+        body.appendChild(tr);
+      });
+      table.appendChild(body); grid.appendChild(table);
+      rootEl.querySelectorAll('[data-grid-action]').forEach(button => { button.hidden = active !== 'spreadsheet'; });
+      editor.hidden = active === 'spreadsheet'; grid.hidden = active !== 'spreadsheet';
+    }
+    function commitGridChange() {
+      const rows = spreadsheetRows();
+      grid.querySelectorAll('input[data-row]').forEach(input => { rows[Number(input.dataset.row)][Number(input.dataset.col)] = input.value; });
+      editor.value = serializeCSV(rows); workspace.spreadsheet = editor.value;
+      histories.spreadsheet.push(editor.value); updateCount(); refreshHistoryControls();
+      try { root.localStorage.setItem(STORAGE_KEY, JSON.stringify(workspace)); status.textContent = 'Таблица сохранена локально · ' + rows.length + ' строк'; }
+      catch (_) { status.textContent = 'Не удалось сохранить таблицу. Экспортируйте проект.'; }
+    }
+    grid.addEventListener('change', event => { if (event.target.matches('input[data-row]')) commitGridChange(); });
 
     function updateCount() {
       const text = editor.value.trim();
@@ -215,6 +256,7 @@
       active = tab;
       editor.value = workspace[active];
       updateCount();
+      renderSpreadsheet();
       label.textContent = tab === 'document' ? 'Текстовый документ' : tab === 'spreadsheet' ? 'Таблица в формате CSV' : 'Заметки';
       editor.placeholder = tab === 'spreadsheet' ? 'Заголовок 1,Заголовок 2\nЗначение 1,Значение 2' : 'Начните вводить текст…';
       rootEl.querySelectorAll('[data-tab]').forEach(button => button.setAttribute('aria-selected', String(button.dataset.tab === tab)));
@@ -233,6 +275,14 @@
       if (action === 'save') { persist(); return; }
       if (action === 'open') { fileInput.click(); return; }
       if (action === 'print') { root.print(); return; }
+      if (action === 'add-row' || action === 'add-column') {
+        const rows = spreadsheetRows();
+        if (action === 'add-row') rows.push(Array(rows[0].length).fill(''));
+        else rows.forEach(row => row.push(''));
+        editor.value = serializeCSV(rows); workspace.spreadsheet = editor.value;
+        histories.spreadsheet.push(editor.value); renderSpreadsheet(); refreshHistoryControls(); persist();
+        return;
+      }
       if (action === 'find') {
         findPanel.hidden = !findPanel.hidden;
         findPanel.style.display = findPanel.hidden ? 'none' : 'flex';
@@ -328,6 +378,7 @@
           histories.notes = createHistory(workspace.notes);
           editor.value = workspace[active];
           updateCount();
+          renderSpreadsheet();
           label.textContent = active === 'document' ? 'Текстовый документ' : active === 'spreadsheet' ? 'Таблица в формате CSV' : 'Заметки';
           rootEl.querySelectorAll('[data-tab]').forEach(button => button.setAttribute('aria-selected', String(button.dataset.tab === active)));
         } else {
@@ -336,6 +387,7 @@
             : text;
           editor.value = importedText;
           updateCount();
+          if (active === 'spreadsheet') renderSpreadsheet();
           workspace[active] = importedText;
           histories[active].push(importedText);
         }
@@ -350,6 +402,7 @@
 
     editor.value = workspace.document;
     updateCount();
+    renderSpreadsheet();
     return { getWorkspace: () => ({ ...workspace, [active]: editor.value }), switchTab, save: persist };
   }
 
